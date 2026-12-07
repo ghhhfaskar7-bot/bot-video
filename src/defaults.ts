@@ -4,7 +4,7 @@ export const defaultProps: VideoProps = {
   title: 'demo',
   width: 1080,
   height: 1920,
-  fps: 30,
+  fps: 60,
   scenes: [
     {type: 'title', kicker: 'demo', heading: 'Bot video', text: 'scenes JSON -> mp4', duration: 3},
     {
