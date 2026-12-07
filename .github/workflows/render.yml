@@ -1,0 +1,61 @@
+name: render
+run-name: render ${{ inputs.job_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Unique id for this render (the bot sets it)
+        required: false
+        default: manual
+      scenes_path:
+        description: Path of the scenes JSON inside the repo
+        required: false
+        default: public/scenes.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Chrome libraries + fonts
+        run: |
+          sudo apt-get update -qq
+          for p in libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2 \
+                   libpangocairo-1.0-0 libxkbcommon0 libxdamage1 libxrandr2 libxcomposite1 \
+                   libxfixes3 libxext6 libxi6 libpango-1.0-0 libdrm2 \
+                   fonts-noto-core fonts-noto-color-emoji; do
+            sudo apt-get install -y -qq --no-install-recommends "$p" \
+              || sudo apt-get install -y -qq --no-install-recommends "${p}t64" \
+              || true
+          done
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Chrome for Remotion
+        run: npx remotion browser ensure
+
+      - name: Render
+        run: npx remotion render src/index.ts BotVideo out/video.mp4 --props="${{ inputs.scenes_path }}" --concurrency=2 --log=info
+
+      - name: Upload mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.job_id }}
+          path: out/video.mp4
+          if-no-files-found: error
+          retention-days: 7
