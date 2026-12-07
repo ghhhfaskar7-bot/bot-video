@@ -51,7 +51,7 @@ export const normalizeProps = (raw: VideoProps): NormalizedProps => {
     title: typeof raw.title === 'string' ? raw.title : '',
     width: typeof raw.width === 'number' && raw.width > 0 ? Math.round(raw.width) : 1080,
     height: typeof raw.height === 'number' && raw.height > 0 ? Math.round(raw.height) : 1920,
-    fps: typeof raw.fps === 'number' && raw.fps > 0 ? Math.round(raw.fps) : 30,
+    fps: typeof raw.fps === 'number' && raw.fps > 0 ? Math.round(raw.fps) : 60,
     theme,
     audio,
     scenes: scenes.length > 0 ? scenes : [{type: 'title', heading: 'No scenes', text: 'scenes[] is empty'}],
