@@ -19,7 +19,7 @@ export const RemotionRoot: React.FC = () => {
       calculateMetadata={({props}) => {
         const p = normalizeProps(props);
         const overlap = overlapFor(p.theme, p.fps, p.scenes);
-        const {total} = buildTimeline(p.scenes, p.fps, overlap);
+        const {total} = buildTimeline(p.scenes, p.fps, overlap, p.theme.pacing?.defaultSceneSeconds);
         return {
           durationInFrames: total,
           fps: p.fps,
