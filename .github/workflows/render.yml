@@ -12,6 +12,18 @@ on:
         description: Path of the scenes JSON inside the repo
         required: false
         default: public/scenes.json
+      composition:
+        description: BotVideo | KineticVertical | KineticLandscape
+        required: false
+        default: BotVideo
+      audio_path:
+        description: Optional path of one audio file inside the repo to mux under the whole video
+        required: false
+        default: ''
+      audio_clips:
+        description: Optional comma-separated audio paths inside the repo, one per card in card order
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -49,13 +61,40 @@ jobs:
       - name: Chrome for Remotion
         run: npx remotion browser ensure
 
+      - name: Mix the narration clips
+        if: inputs.audio_clips != ''
+        run: node scripts/audio-mix.mjs --props "${{ inputs.scenes_path }}" --clips "${{ inputs.audio_clips }}" --out out/mix.wav
+
+      - name: Audio-reactive bars
+        if: inputs.audio_path != '' || inputs.audio_clips != ''
+        run: |
+          SRC="${{ inputs.audio_path }}"
+          if [ -n "${{ inputs.audio_clips }}" ]; then SRC=out/mix.wav; fi
+          node scripts/audio-bars.mjs --audio "$SRC" --props "${{ inputs.scenes_path }}"
+
       - name: Render
-        run: npx remotion render src/index.ts BotVideo out/video.mp4 --props="${{ inputs.scenes_path }}" --concurrency=2 --log=info
+        run: npx remotion render src/index.ts "${{ inputs.composition }}" out/video.mp4 --props="${{ inputs.scenes_path }}" --concurrency=2 --log=info
+
+      - name: Mux the audio track
+        id: final
+        run: |
+          FILE=out/video.mp4
+          SRC=""
+          if [ -n "${{ inputs.audio_clips }}" ]; then SRC=out/mix.wav
+          elif [ -n "${{ inputs.audio_path }}" ]; then SRC="${{ inputs.audio_path }}"
+          fi
+          if [ -n "$SRC" ]; then
+            ffmpeg -y -v error -i out/video.mp4 -i "$SRC" \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -af apad -shortest out/final.mp4
+            FILE=out/final.mp4
+          fi
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          ffprobe -v error -show_entries format=duration:stream=codec_name -of csv=p=0 "$FILE"
 
       - name: Upload mp4
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ inputs.job_id }}
-          path: out/video.mp4
+          path: ${{ steps.final.outputs.file }}
           if-no-files-found: error
           retention-days: 7
