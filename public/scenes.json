@@ -3,42 +3,11 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "audio": {
-    "src": "audio/bed.m4a",
-    "volume": 0.3,
-    "loop": true,
-    "fadeOut": 1.2
-  },
+  "audio": {"src": "audio/bed.m4a", "volume": 0.3, "loop": true, "fadeOut": 1.2},
   "scenes": [
-    {
-      "type": "title",
-      "kicker": "سؤال النهاردة",
-      "heading": "ليه السما زرقا؟",
-      "text": "الإجابة في ٤٠ ثانية",
-      "duration": 3.5
-    },
-    {
-      "type": "bullets",
-      "heading": "الضوء بيتكسر",
-      "items": [
-        "الشمس بتبعت كل الألوان",
-        "الأزرق بيتنثر أكتر",
-        "فبنشوف السما زرقا"
-      ],
-      "duration": 6
-    },
-    {
-      "type": "quote",
-      "text": "السما مش زرقا، إحنا بس بنشوفها كده",
-      "author": "فيزياء بسيطة",
-      "duration": 3.5
-    },
-    {
-      "type": "cta",
-      "heading": "عايز المزيد؟",
-      "text": "اكتب /فيديو",
-      "button": "ابدأ",
-      "duration": 3
-    }
+    {"type": "title", "kicker": "تجربة رقم ١", "heading": "بوتك بيعمل فيديو", "text": "من رسالة على تليجرام لملف mp4", "duration": 3.5},
+    {"type": "bullets", "heading": "إزاي بيشتغل", "items": ["البوت يكتب المشاهد في ملف JSON", "Remotion يرندر على سيرفرات GitHub", "الفيديو يرجعلك على تليجرام"], "duration": 4.5},
+    {"type": "image", "src": "img/studio.png", "caption": "الستايل كله من ملف واحد", "duration": 3.5},
+    {"type": "cta", "heading": "جرّبه دلوقتي", "text": "اكتب الأمر في الشات", "button": "/فيديو", "duration": 3}
   ]
 }
