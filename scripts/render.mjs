@@ -50,10 +50,49 @@ const buildProps = ({scenes, theme}) => {
   const themeJson = readJson(theme, 'theme');
   const props = {...scenesJson};
   if (themeJson) props.theme = mergeDeep(props.theme ?? {}, themeJson);
-  if (!Array.isArray(props.scenes) || props.scenes.length === 0) {
-    throw new Error('scenes JSON needs a non-empty "scenes" array');
+  const isKinetic = Array.isArray(props.cards);
+  if (isKinetic) {
+    if (props.cards.length === 0) throw new Error('kinetic JSON needs a non-empty "cards" array');
+  } else if (!Array.isArray(props.scenes) || props.scenes.length === 0) {
+    throw new Error('scenes JSON needs a non-empty "scenes" array (or "cards" for the kinetic template)');
   }
   return props;
+};
+
+/** puts a local audio file in the repo so the runner can read it, and returns its repo path */
+const uploadAudio = async (client, repo, branch, jobId, file, log) => {
+  const abs = path.resolve(String(file));
+  if (!fs.existsSync(abs)) throw new Error(`audio file not found: ${abs}`);
+  const ext = (path.extname(abs) || '.wav').toLowerCase();
+  const target = `public/audio/${jobId}${ext}`;
+  const bytes = fs.readFileSync(abs);
+  if (bytes.length > 90 * 1024 * 1024) throw new Error('audio file is too big for the repo (max ~90 MB)');
+  await client.call('PUT', `/repos/${repo}/contents/${target}`, {
+    message: `audio ${jobId}`,
+    content: bytes.toString('base64'),
+    branch,
+  });
+  log(`audio uploaded: ${target} (${(bytes.length / 1048576).toFixed(1)} MB)`);
+  return target;
+};
+
+/** uploads one clip per card and returns their repo paths, in card order */
+const uploadAudioClips = async (client, repo, branch, jobId, files, log) => {
+  const paths = [];
+  for (let i = 0; i < files.length; i++) {
+    const abs = path.resolve(String(files[i]).trim());
+    if (!fs.existsSync(abs)) throw new Error(`audio clip ${i + 1} not found: ${abs}`);
+    const ext = (path.extname(abs) || '.mp3').toLowerCase();
+    const target = `public/audio/${jobId}-c${i + 1}${ext}`;
+    await client.call('PUT', `/repos/${repo}/contents/${target}`, {
+      message: `audio clip ${i + 1} ${jobId}`,
+      content: fs.readFileSync(abs).toString('base64'),
+      branch,
+    });
+    paths.push(target);
+  }
+  log(`audio clips uploaded: ${paths.length}`);
+  return paths;
 };
 
 const makeClient = (token) => {
@@ -94,6 +133,7 @@ export async function renderVideo(options = {}) {
   const token = options.token || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   const repo = options.repo || process.env.GITHUB_REPO;
   const workflowFile = options.workflow || 'render.yml';
+  const composition = options.composition || process.env.RENDER_COMPOSITION || 'BotVideo';
   const scenesPath = options.scenesPath || 'public/scenes.json';
   const timeoutMinutes = Number(options.timeoutMinutes ?? 25);
   const log = options.log === false ? () => {} : options.log || ((m) => process.stderr.write(`${m}\n`));
@@ -106,8 +146,37 @@ export async function renderVideo(options = {}) {
   const client = makeClient(token);
 
   const repoInfo = await client.call('GET', `/repos/${repo}`);
+  log(`composition ${composition}`);
   const branch = options.branch || repoInfo.default_branch || 'main';
   log(`repo ${repo} (${branch}) · job ${jobId}`);
+
+  // one clip per card wins over a single track: the runner places each clip at its card start
+  let clipPaths = [];
+  const clipArg = options.audioClips ?? props.audioClips;
+  const clipFiles = Array.isArray(clipArg)
+    ? clipArg.map((c) => String(c).trim()).filter(Boolean)
+    : typeof clipArg === 'string' && clipArg.trim()
+      ? clipArg.split(',').map((c) => c.trim()).filter(Boolean)
+      : [];
+  const localClips = clipFiles.filter((c) => fs.existsSync(path.resolve(c)));
+  if (localClips.length === clipFiles.length && clipFiles.length > 0) {
+    clipPaths = await uploadAudioClips(client, repo, branch, jobId, clipFiles, log);
+    props.audioClips = clipPaths;
+  } else if (clipFiles.length > 0) {
+    // paths that already live in the repo are passed straight through
+    clipPaths = clipFiles;
+    log(`audio clips from the repo: ${clipPaths.length}`);
+  }
+
+  // a local audio file gets uploaded; a path already in the repo (props.audio) is passed straight through
+  let audioPath = '';
+  if (clipPaths.length === 0 && options.audio) {
+    audioPath = await uploadAudio(client, repo, branch, jobId, options.audio, log);
+    props.audio = audioPath;
+  } else if (clipPaths.length === 0 && typeof props.audio === 'string' && props.audio.trim()) {
+    audioPath = props.audio.trim();
+    log(`audio from the repo: ${audioPath}`);
+  }
 
   let sha;
   try {
@@ -127,7 +196,13 @@ export async function renderVideo(options = {}) {
 
   await client.call('POST', `/repos/${repo}/actions/workflows/${workflowFile}/dispatches`, {
     ref: branch,
-    inputs: {job_id: jobId, scenes_path: scenesPath},
+    inputs: {
+      job_id: jobId,
+      scenes_path: scenesPath,
+      composition,
+      audio_path: audioPath,
+      audio_clips: clipPaths.join(','),
+    },
   });
   log('render queued on GitHub Actions');
 
@@ -230,8 +305,9 @@ if (isMain) {
   const args = parseArgs(process.argv.slice(2));
   if (args.help || args.h) {
     process.stdout.write(
-      'usage: node scripts/render.mjs --scenes scenes.json [--theme theme.json] [--out video.mp4]\n' +
-        '       [--repo owner/name] [--branch main] [--timeout 25]\n' +
+      'usage: node scripts/render.mjs --scenes scenes.json [--theme theme.json] [--audio voice.wav]\n' +
+        '       [--audio-clips one.mp3,two.mp3] [--out video.mp4]\n' +
+        '       [--repo owner/name] [--branch main] [--timeout 25] [--composition BotVideo|KineticVertical|KineticLandscape]\n' +
         'env:   GITHUB_TOKEN (required), GITHUB_REPO (owner/name)\n',
     );
     process.exit(0);
@@ -239,7 +315,10 @@ if (isMain) {
   renderVideo({
     scenes: args.scenes || 'public/scenes.json',
     theme: args.theme,
+    audio: args.audio,
+    audioClips: args['audio-clips'],
     out: args.out || 'out/bot-video.mp4',
+    composition: args.composition,
     repo: args.repo,
     branch: args.branch,
     timeoutMinutes: args.timeout,
