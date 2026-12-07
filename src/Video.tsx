@@ -59,7 +59,7 @@ export const BotVideo: React.FC<VideoProps> = (raw) => {
   const k = width / 1080;
 
   const overlap = overlapFor(theme, fps, p.scenes);
-  const {items} = useMemo(() => buildTimeline(p.scenes, fps, overlap), [p.scenes, fps, overlap]);
+  const {items} = useMemo(() => buildTimeline(p.scenes, fps, overlap, p.theme.pacing?.defaultSceneSeconds), [p.scenes, fps, overlap]);
   const fade = theme.transition === 'none' ? 0 : Math.max(overlap, Math.round(fps * 0.35));
 
   const audio = p.audio;
