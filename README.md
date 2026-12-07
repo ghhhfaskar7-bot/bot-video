@@ -17,6 +17,7 @@
 | `.github/workflows/render.yml` | اللي بيرندر على GitHub |
 | `scripts/render.mjs` | البوت بينادي عليه |
 | `scripts/style-from-video.mjs` | ياخد الستايل من فيديو ريفرنس ويكتب `theme.json` |
+| `src/Kinetic.tsx` | تايبوغرافي متحرك عربي (كروت الريفرنس) |
 | `scripts/setup-repo.mjs` | تجهيز الريبو أول مرة |
 | `examples/` | أمثلة مشاهد وثيم وسنيبت للأمر |
 
@@ -63,7 +64,7 @@ node scripts/render.mjs --scenes scenes.json --out video.mp4
   "title": "اسم الفيديو",
   "width": 1080,
   "height": 1920,
-  "fps": 30,
+  "fps": 60,
   "audio": {"src": "https://example.com/music.mp3", "volume": 0.3, "loop": true},
   "scenes": [
     {"type": "title",   "kicker": "سطر صغير", "heading": "العنوان الكبير", "text": "سطر تحته", "duration": 3.5},
@@ -106,6 +107,94 @@ node scripts/render.mjs --scenes scenes.json --theme theme.json --out video.mp4
 
 اللي مش بيتنقل: الخط نفسه، واللاي أوت، وأي مونتاج (‏b-roll، سبليت سكرين، مؤثرات صوت).
 اللي بيتنقل: الألوان، المزاج، والإيقاع.
+
+## تايبوغرافي متحرك (Kinetic)
+
+نفس فكرة الريفرنس: عنوان عربي كبير، شريط ملوّن ورا كلمة، أيقونة، ويفورم تحت، وحبيبات خفيفة.
+من ملف JSON، مش من كود (شوف `examples/kinetic.example.json`).
+
+```
+node scripts/render.mjs --scenes kinetic.json --composition KineticVertical  --out video.mp4
+node scripts/render.mjs --scenes kinetic.json --composition KineticLandscape --out video.mp4
+```
+
+الفيديو بيطلع 60 فريم/ثانية افتراضيًا (`fps` فـ الـ JSON بيغيّره، وكل الحركة متوقّتة بالثواني
+فمفيش حاجة بتبقى أسرع لما الـ fps يزيد).
+
+المقاس جاي من الـ composition نفسه: `KineticVertical` = 1080×1920 و `KineticLandscape` = 1152×720.
+لو حطيت `width` و `height` فـ الـ JSON بيغلبوا على الاتنين، فمتحطهمش إلا لو انت عايز مقاس تاني.
+
+`highlight` هي الكلمة اللي الشريط يتحط وراها. `bg` تكون `cream` أو `crimson` أو `ink` أو أي لون.
+`accent` للفيديو كله أو لكارت واحد. الخطوط في `public/fonts` (Noto Kufi Arabic للعنوان و Cairo
+للنص) وبتتحمّل قبل أول فريم، فمفيش فريم بيطلع بخط بديل.
+
+### شكل ملف الـ kinetic
+
+```json
+{
+  "accent": "#F0B429",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "showWaveform": true,
+  "grain": 0.09,
+  "rtl": true,
+  "audio": "public/audio/voice.wav",
+  "cards": [
+    {
+      "heading": "بيعمل فيديو كامل",
+      "highlight": "فيديو",
+      "kicker": "بوتك",
+      "subtitle": "من رسالة واحدة على تليجرام",
+      "bg": "cream",
+      "accent": "#E23B2E",
+      "icon": "key",
+      "duration": 4.7
+    }
+  ]
+}
+```
+
+| المفتاح | إجباري | يعني إيه |
+| --- | --- | --- |
+| `heading` | آه | العنوان الكبير، بينزل كلمة كلمة |
+| `highlight` | لأ | الكلمة اللي الشريط الملوّن بيتحط وراها |
+| `kicker` | لأ | سطر صغير فوق العنوان |
+| `subtitle` | لأ | سطر تحت العنوان |
+| `bg` | لأ | `cream` أو `crimson` أو `ink` أو أي لون |
+| `accent` | لأ | لون الشريط لكارت واحد (بيغلب لون الفيديو) |
+| `icon` | لأ | `key` أو `none` |
+| `duration` | لأ | طول الكارت بالثواني (افتراضي ٥) |
+| `fps` | لأ | 60 افتراضيًا |
+| `audio` | لأ | مسار ملف صوتي جوه الريبو |
+
+### الصوت
+
+الصوت بييجي من برّه: أي ملف (wav أو mp3 أو m4a) انت مسجّله أو جايبه من أي TTS. الريبو مش
+بيعمل صوت بنفسه، ومفيش أي مفتاح TTS فيه.
+
+```
+node scripts/render.mjs --scenes kinetic.json --composition KineticVertical --audio voice.wav --out video.mp4
+```
+
+اللي بيحصل فـ الـ run الواحد: الملف بيترفع مع الريبو، الـ workflow بيحسب الـ `bars` من الصوت
+الحقيقي (`scripts/audio-bars.mjs` = RMS لكل فريم)، الريمندر بيستخدمها فالويفورم بيتحرك مع
+الكلام، وبعدين ffmpeg بيلزق الصوت على الفيديو. من غير صوت، الويفورم بيمشي بشكل صناعي.
+
+بدل ما ترفع الملف، تقدر تحط `"audio": "public/audio/voice.wav"` فـ الـ JSON والـ workflow
+هياخده من الريبو.
+
+**صوت لكل كارت** (اللي البوت بيعمله: ملف لكل كارت):
+
+```
+node scripts/render.mjs --scenes kinetic.json --composition KineticVertical \
+  --audio-clips one.mp3,two.mp3,three.mp3 --out video.mp4
+```
+
+قائمة مفصولة بفاصلة، بالترتيب. الملف الأول بيبدأ مع أول كارت، والتاني مع تاني كارت، وهكذا،
+والـ offsets بتتحسب من `duration` و `fps` بتاع الكروت فالصوت والصورة بيقفلوا على الفريم.
+لو الكليب أطول من كارته بيدخل على اللي بعده، ولو ناقص كليب الكروت الأخيرة بتفضل ساكتة.
+نفس الحاجة ممكن تتكتب فـ الـ JSON: `"audioClips": ["public/audio/c1.mp3", "public/audio/c2.mp3"]`.
 
 ## من جوه البوت
 
