@@ -58,6 +58,13 @@ export type Theme = {
   transition: 'fade' | 'dissolve' | 'slide' | 'none';
   vignette: number;
   showProgress: boolean;
+  /** measured from a reference video by scripts/style-from-video.mjs */
+  pacing?: {
+    cutsPerMinute?: number;
+    avgShotSeconds?: number;
+    /** used for scenes that do not set their own duration */
+    defaultSceneSeconds?: number;
+  };
 };
 
 export type AudioTrack = {
