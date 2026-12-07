@@ -1,0 +1,17 @@
+{
+  "name": "sunset-pop",
+  "colors": {
+    "bg": "#12060A",
+    "bg2": "#3B0F1F",
+    "fg": "#FFF6EE",
+    "muted": "#C9A8A0",
+    "accent": "#FF7A45",
+    "accent2": "#FF3D8B"
+  },
+  "font": {"family": "Cairo", "headingWeight": 800, "bodyWeight": 500, "uppercase": false, "letterSpacing": 0, "rtl": true},
+  "motion": {"style": "slide-up", "speed": 1.15, "stagger": 0.1},
+  "layout": {"padding": 88, "align": "left", "titleSize": 100, "bodySize": 52, "radius": 26},
+  "transition": "fade",
+  "vignette": 0.4,
+  "showProgress": true
+}
