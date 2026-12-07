@@ -79,6 +79,94 @@ const useBundledFonts = () => {
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
+/* ------------------------------------------------ heading measurement */
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+const ctxForMeasure = () => {
+  if (!measureCtx) {
+    const canvas = document.createElement('canvas');
+    measureCtx = canvas.getContext('2d');
+  }
+  return measureCtx;
+};
+
+/** real width of a word in the bundled heading face, so the fit is measured and not guessed */
+const wordWidth = (text: string, size: number): number => {
+  const ctx = ctxForMeasure();
+  if (!ctx) return text.length * size * 0.58;
+  ctx.font = `900 ${size}px KufiLocal`;
+  return ctx.measureText(text).width;
+};
+
+const lineWidth = (words: string[], size: number, gap: number): number => {
+  const glyphs = words.reduce((sum, w) => sum + wordWidth(w, size), 0);
+  return glyphs + gap * Math.max(0, words.length - 1);
+};
+
+/** every way to cut n words into exactly k contiguous groups */
+const cuts = (n: number, k: number): number[][] => {
+  const out: number[][] = [];
+  const walk = (start: number, parts: number[]) => {
+    if (parts.length === k - 1) {
+      out.push([...parts, n - start]);
+      return;
+    }
+    const left = k - 1 - parts.length;
+    for (let take = 1; take <= n - start - left; take++) walk(start + take, [...parts, take]);
+  };
+  walk(0, []);
+  return out;
+};
+
+/** best balanced way to put these words on <= maxLines lines at this size, or null if they don't fit */
+const bestLines = (words: string[], size: number, gap: number, maxWidth: number, maxLines: number) => {
+  const n = words.length;
+  let best: {lines: string[][]; score: number} | null = null;
+  for (let k = 1; k <= Math.min(maxLines, n); k++) {
+    for (const shape of cuts(n, k)) {
+      const lines: string[][] = [];
+      let at = 0;
+      for (const take of shape) {
+        lines.push(words.slice(at, at + take));
+        at += take;
+      }
+      const widths = lines.map((line) => lineWidth(line, size, gap));
+      if (widths.some((w) => w > maxWidth)) continue;
+      const widest = Math.max(...widths);
+      const spread = widest - Math.min(...widths);
+      const score = widest + spread * 0.35;
+      if (!best || score < best.score) best = {lines, score};
+    }
+  }
+  return best;
+};
+
+/**
+ * Biggest size where the heading fits on at most two lines, balanced across those lines.
+ * Three lines are only allowed when a single word is too wide for two at any usable size.
+ */
+const fitHeading = (
+  words: string[],
+  opts: {maxSize: number; minSize: number; floorSize: number; gapRatio: number; maxWidth: number},
+): {size: number; lines: string[][]} => {
+  const {maxSize, minSize, floorSize, gapRatio, maxWidth} = opts;
+  const shrink = (size: number, lines: string[][]) => {
+    const widest = Math.max(...lines.map((line) => lineWidth(line, size, size * gapRatio)));
+    if (widest <= maxWidth || widest <= 0) return size;
+    // last resort: scale down so the widest line still fits the frame
+    return Math.max(12, Math.floor((size * maxWidth) / widest));
+  };
+  for (let size = maxSize; size >= minSize; size -= 2) {
+    const fit = bestLines(words, size, size * gapRatio, maxWidth, 2);
+    if (fit) return {size: shrink(size, fit.lines), lines: fit.lines};
+  }
+  for (let size = minSize; size >= floorSize; size -= 2) {
+    const fit = bestLines(words, size, size * gapRatio, maxWidth, 3);
+    if (fit) return {size: shrink(size, fit.lines), lines: fit.lines};
+  }
+  return {size: shrink(floorSize, [words]), lines: [words]};
+};
+
 /** seconds between words; multiplied by fps at render time so 30 and 60 fps feel the same */
 const WORD_STAGGER_SECONDS = 0.113;
 /** the first word waits this long */
@@ -294,8 +382,10 @@ const Word: React.FC<{
         <span
           style={{
             position: 'absolute',
-            left: -fontSize * 0.015,
-            right: -fontSize * 0.015,
+            // the mask pads 0.07em each side for the blur, so the glyph box starts there:
+            // 0.04em leaves 0.03em of bar past the glyph on both sides, symmetric, still inside the mask
+            left: fontSize * 0.04,
+            right: fontSize * 0.04,
             top: fontSize * 0.52,
             height: fontSize * 0.46,
             background: accent,
@@ -341,6 +431,7 @@ const Card: React.FC<{
   bars?: number[];
   enterP: number;
   exitP: number;
+  fontsReady: boolean;
 }> = ({
   card,
   frame,
@@ -356,6 +447,7 @@ const Card: React.FC<{
   bars,
   enterP,
   exitP,
+  fontsReady,
 }) => {
   const palette = resolvePalette(card.bg);
   const accent = card.accent || defaultAccent;
@@ -373,10 +465,33 @@ const Card: React.FC<{
   // vertical wants big stacked lines, landscape wants one line like the reference
   const isVertical = height > width;
   const contentWidth = width - width * 0.07 * 2;
-  const longestWord = words.reduce((max, w) => Math.max(max, w.length), 1);
-  const fitLongest = (contentWidth / (longestWord * 0.58)) * 0.96;
-  const headingSize = Math.round(
-    Math.max(width * 0.06, Math.min(width * (isVertical ? 0.19 : 0.125), fitLongest)),
+  const gapRatio = 0.22;
+
+  // vertical headings are measured and fitted into at most two balanced lines;
+  // landscape keeps the reference's single line
+  const heading = useMemo(() => {
+    // measuring before the bundled face is registered would measure the fallback font
+    if (!fontsReady) return {size: Math.round(width * 0.12), lines: [words]};
+    if (isVertical) {
+      return fitHeading(words, {
+        maxSize: Math.round(width * 0.19),
+        minSize: Math.round(width * 0.075),
+        floorSize: Math.round(width * 0.045),
+        gapRatio,
+        maxWidth: contentWidth,
+      });
+    }
+    const longest = words.reduce((max, w) => Math.max(max, w.length), 1);
+    const fitLongest = (contentWidth / (longest * 0.58)) * 0.96;
+    return {
+      size: Math.round(Math.max(width * 0.06, Math.min(width * 0.125, fitLongest))),
+      lines: [words],
+    };
+  }, [isVertical, words, width, contentWidth, fontsReady]);
+
+  const headingSize = heading.size;
+  const lineStarts = heading.lines.map((_, i) =>
+    heading.lines.slice(0, i).reduce((sum, line) => sum + line.length, 0),
   );
   const subtitleSize = Math.round(width * 0.046);
   const kickerSize = Math.round(width * 0.026);
@@ -458,33 +573,49 @@ const Card: React.FC<{
         <div
           style={{
             display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            alignItems: 'flex-end',
-            columnGap: headingSize * 0.22,
+            flexDirection: 'column',
+            alignItems: 'center',
             rowGap: headingSize * 0.06,
-            maxWidth: width - padding * 1.15,
+            maxWidth: contentWidth,
             fontFamily: 'KufiLocal',
             fontWeight: 900,
             fontSize: headingSize,
             lineHeight: 1.16,
+            direction: rtl ? 'rtl' : 'ltr',
           }}
         >
-          {words.map((word, index) => (
-            <Word
-              key={`${index}-${word}`}
-              text={word}
-              index={index}
-              highlight={index === highlightIndex}
-              frame={frame}
-              fps={fps}
-              k={k}
-              fontSize={headingSize}
-              fg={palette.fg}
-              accent={accent}
-              rtl={rtl}
-              speed={1}
-            />
+          {heading.lines.map((line, lineIndex) => (
+            <div
+              key={lineIndex}
+              style={{
+                display: 'flex',
+                flexWrap: isVertical ? 'nowrap' : 'wrap',
+                justifyContent: 'center',
+                alignItems: 'flex-end',
+                columnGap: headingSize * gapRatio,
+                rowGap: headingSize * 0.06,
+              }}
+            >
+              {line.map((word, wordIndex) => {
+                const index = lineStarts[lineIndex] + wordIndex;
+                return (
+                  <Word
+                    key={`${index}-${word}`}
+                    text={word}
+                    index={index}
+                    highlight={index === highlightIndex}
+                    frame={frame}
+                    fps={fps}
+                    k={k}
+                    fontSize={headingSize}
+                    fg={palette.fg}
+                    accent={accent}
+                    rtl={rtl}
+                    speed={1}
+                  />
+                );
+              })}
+            </div>
           ))}
         </div>
 
@@ -541,7 +672,7 @@ const Card: React.FC<{
 /* ---------------------------------------------------------------- main */
 
 export const Kinetic: React.FC<KineticProps> = (props) => {
-  useBundledFonts();
+  const fontsReady = useBundledFonts();
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
 
@@ -585,6 +716,7 @@ export const Kinetic: React.FC<KineticProps> = (props) => {
             card={item.card}
             enterP={enterP}
             exitP={exitP}
+            fontsReady={fontsReady}
             frame={Math.max(0, local + Math.round(overlap * 0.55))}
             durationInFrames={item.durationInFrames}
             fps={fps}
