@@ -61,6 +61,10 @@ jobs:
       - name: Chrome for Remotion
         run: npx remotion browser ensure
 
+      - name: Install ffmpeg
+        if: inputs.audio_path != '' || inputs.audio_clips != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Mix the narration clips
         if: inputs.audio_clips != ''
         run: node scripts/audio-mix.mjs --props "${{ inputs.scenes_path }}" --clips "${{ inputs.audio_clips }}" --out out/mix.wav
@@ -77,24 +81,21 @@ jobs:
 
       - name: Mux the audio track
         id: final
+        if: inputs.audio_path != '' || inputs.audio_clips != ''
         run: |
-          FILE=out/video.mp4
           SRC=""
           if [ -n "${{ inputs.audio_clips }}" ]; then SRC=out/mix.wav
           elif [ -n "${{ inputs.audio_path }}" ]; then SRC="${{ inputs.audio_path }}"
           fi
-          if [ -n "$SRC" ]; then
-            ffmpeg -y -v error -i out/video.mp4 -i "$SRC" \
-              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -af apad -shortest out/final.mp4
-            FILE=out/final.mp4
-          fi
-          echo "file=$FILE" >> "$GITHUB_OUTPUT"
-          ffprobe -v error -show_entries format=duration:stream=codec_name -of csv=p=0 "$FILE"
+          ffmpeg -y -v error -i out/video.mp4 -i "$SRC" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -af apad -shortest out/final.mp4
+          echo "file=out/final.mp4" >> "$GITHUB_OUTPUT"
+          ffprobe -v error -show_entries format=duration:stream=codec_name -of csv=p=0 out/final.mp4 || true
 
       - name: Upload mp4
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ inputs.job_id }}
-          path: ${{ steps.final.outputs.file }}
+          path: ${{ steps.final.outputs.file || 'out/video.mp4' }}
           if-no-files-found: error
           retention-days: 7
