@@ -1,13 +1,34 @@
 {
-  "title": "بوتك بيعمل فيديو",
+  "title": "القاهره 3d",
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "audio": {"src": "audio/bed.m4a", "volume": 0.3, "loop": true, "fadeOut": 1.2},
+  "audio": {
+    "src": "audio/bed.m4a",
+    "volume": 0.3,
+    "loop": true,
+    "fadeOut": 1.2
+  },
   "scenes": [
-    {"type": "title", "kicker": "تجربة رقم ١", "heading": "بوتك بيعمل فيديو", "text": "من رسالة على تليجرام لملف mp4", "duration": 3.5},
-    {"type": "bullets", "heading": "إزاي بيشتغل", "items": ["البوت يكتب المشاهد في ملف JSON", "Remotion يرندر على سيرفرات GitHub", "الفيديو يرجعلك على تليجرام"], "duration": 4.5},
-    {"type": "image", "src": "img/studio.png", "caption": "الستايل كله من ملف واحد", "duration": 3.5},
-    {"type": "cta", "heading": "جرّبه دلوقتي", "text": "اكتب الأمر في الشات", "button": "/فيديو", "duration": 3}
+    {
+      "type": "title",
+      "kicker": "فيديو",
+      "heading": "القاهره 3d",
+      "text": "من بوت عسكر",
+      "duration": 3.5
+    },
+    {
+      "type": "text",
+      "heading": "الموضوع",
+      "text": "اكتب /فيديو وموضوعك وأنا أعملك واحد كامل",
+      "duration": 4
+    },
+    {
+      "type": "cta",
+      "heading": "عايز واحد تاني؟",
+      "text": "ابعت الموضوع وأنا أعمله",
+      "button": "/فيديو",
+      "duration": 3
+    }
   ]
 }
