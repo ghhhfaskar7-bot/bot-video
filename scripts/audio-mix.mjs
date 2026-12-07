@@ -50,8 +50,12 @@ const props = JSON.parse(fs.readFileSync(propsPath, 'utf8'));
 const fps = Number(args.fps) || Number(props.fps) || 60;
 const lead = Number(args.lead) || 0;
 
-const cards = Array.isArray(props.cards) ? props.cards : [];
-if (cards.length === 0) die('this mix needs "cards" with durations (the kinetic template)');
+// البوت بيبعت scenes (BotVideo) والكينيتيك بيبعت cards — بنقرا الاتنين بنفس قواعد src/timeline.ts
+const DEFAULT_SCENE_SECONDS = {title: 3.5, bullets: 5, text: 4, image: 4, quote: 3.5, cta: 3};
+const cards = Array.isArray(props.cards) && props.cards.length
+  ? props.cards
+  : (Array.isArray(props.scenes) ? props.scenes : []);
+if (cards.length === 0) die('this mix needs "cards" or "scenes" with durations');
 
 const clips = String(args.clips)
   .split(',')
@@ -65,14 +69,30 @@ for (const clip of clips) {
   if (!fs.existsSync(path.resolve(clip))) die(`clip not found: ${path.resolve(clip)}`);
 }
 
-// card start times, exactly as the renderer lays them out
+// card start times, exactly as src/timeline.ts lays them out
+const theme = props.theme && typeof props.theme === 'object' ? props.theme : {};
+const pacing = theme.pacing && typeof theme.pacing === 'object' ? theme.pacing : {};
+const fallbackSeconds = Number(pacing.defaultSceneSeconds) > 0 ? Number(pacing.defaultSceneSeconds) : undefined;
+const sceneFrames = (card) => {
+  const seconds =
+    typeof card.duration === 'number' && card.duration > 0
+      ? card.duration
+      : (fallbackSeconds ? fallbackSeconds : (DEFAULT_SCENE_SECONDS[card.type] ?? 3.5));
+  return Math.max(1, Math.round(seconds * fps));
+};
+const frameCounts = cards.map(sceneFrames);
+const transition = typeof theme.transition === 'string' ? theme.transition : 'fade';
+let overlap = 0;
+if (transition === 'dissolve' && cards.length >= 2) {
+  overlap = Math.max(0, Math.min(Math.round(fps * 0.4), Math.floor(Math.min(...frameCounts) / 3)));
+}
 let frames = 0;
-const starts = cards.map((card) => {
+const starts = frameCounts.map((count) => {
   const from = frames;
-  frames += Math.max(1, Math.round((Number(card.duration) || 5) * fps));
+  frames += count - overlap;
   return from;
 });
-const totalSeconds = frames / fps;
+const totalSeconds = Math.max(1, frames + overlap) / fps;
 
 const out = path.resolve(String(args.out || 'out/mix.wav'));
 fs.mkdirSync(path.dirname(out), {recursive: true});
