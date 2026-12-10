@@ -155,7 +155,9 @@ jobs:
           : > out/list.txt
           for i in $(seq 0 40); do
             if [ -f "out/scenes/scene-$i/scene.mp4" ]; then
-              echo "file 'scene-$i/scene.mp4'" >> out/list.txt
+              # paths in a concat list resolve against the list file, not the
+              # working directory: out/list.txt + scenes/scene-N/scene.mp4
+              echo "file 'scenes/scene-$i/scene.mp4'" >> out/list.txt
             fi
           done
           cat out/list.txt
