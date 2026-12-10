@@ -25,6 +25,10 @@ on:
         description: Parallel Chrome tabs (software GL is CPU-bound)
         required: false
         default: '4'
+      quality:
+        description: 'fast (fits the timeout) or full (2048 shadows, full post)'
+        required: false
+        default: 'fast'
 
 permissions:
   contents: read
@@ -68,6 +72,7 @@ jobs:
           mkdir -p out
           START=$(date +%s)
           npx remotion render src/index.ts "${{ inputs.composition }}" out/town.mp4 \
+            --props='{"quality":"${{ inputs.quality }}"}' \
             --gl=swangle \
             --concurrency="${{ inputs.concurrency }}" \
             --timeout=180000 \
@@ -80,6 +85,7 @@ jobs:
       - name: Render a still frame
         run: |
           npx remotion still src/index.ts "${{ inputs.composition }}" out/town-still.png \
+            --props='{"quality":"${{ inputs.quality }}"}' \
             --frame="${{ inputs.still_frame }}" \
             --gl=swangle \
             --timeout=180000
@@ -91,6 +97,7 @@ jobs:
             echo "render_seconds=${{ steps.render.outputs.seconds }}"
             echo "concurrency=${{ inputs.concurrency }}"
             echo "gl=swangle"
+            echo "quality=${{ inputs.quality }}"
             npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
               -show_entries format=duration,size -of default=noprint_wrappers=1 out/town.mp4
           } | tee out/info.txt

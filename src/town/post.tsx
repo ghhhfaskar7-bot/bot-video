@@ -10,6 +10,7 @@ import {
   RenderPass,
 } from 'postprocessing';
 import {N8AOPostPass} from 'n8ao';
+import {budgetFor, type TownQuality} from './quality';
 
 /**
  * The post chain, in the order the reference "in this town" renders use:
@@ -23,8 +24,12 @@ import {N8AOPostPass} from 'n8ao';
  * runs, which leaves a still frame blank. Built in a memo it exists for the
  * first advance.
  */
-export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
+export const Post: React.FC<{focusDistance: number; quality?: TownQuality}> = ({
+  focusDistance,
+  quality,
+}) => {
   const {gl, scene, camera, size} = useThree();
+  const budget = budgetFor(quality);
 
   const parts = useMemo(() => {
     const composer = new EffectComposer(gl, {
@@ -39,7 +44,7 @@ export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
     ao.configuration.aoRadius = 1.25;
     ao.configuration.intensity = 2.6;
     ao.configuration.distanceFalloff = 1;
-    ao.configuration.denoiseIterations = 1;
+    ao.configuration.denoiseIterations = budget.aoDenoiseIterations;
     ao.configuration.color = new THREE.Color('#0D0910');
     composer.addPass(ao);
 
@@ -47,7 +52,7 @@ export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
       focusDistance,
       focalLength: 0.055,
       bokehScale: 1.3,
-      resolutionScale: 0.4,
+      resolutionScale: budget.dofResolutionScale,
     });
     composer.addPass(new EffectPass(camera, dof));
 
@@ -57,14 +62,14 @@ export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
       luminanceSmoothing: 0.18,
       mipmapBlur: true,
       radius: 0.5,
-      levels: 5,
+      levels: budget.bloomLevels,
     });
     composer.addPass(new EffectPass(camera, bloom));
 
     composer.addPass(new EffectPass(camera, new FXAAEffect()));
     composer.setSize(size.width, size.height);
     return {composer, dof};
-  }, [gl, scene, camera, size.width, size.height]);
+  }, [gl, scene, camera, size.width, size.height, budget]);
 
   // focus follows the hero in, and the town behind stays soft the whole way
   parts.dof.focusDistance = focusDistance;

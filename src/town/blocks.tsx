@@ -337,18 +337,18 @@ export const CloudMesh: React.FC<{c: Cloud; offset: number}> = ({c, offset}) => 
   </group>
 );
 
-const Bench: React.FC<{p: Prop}> = ({p}) => (
+const Bench: React.FC<{p: Prop; cast?: boolean}> = ({p, cast = true}) => (
   <group position={[p.x, 0, p.z]} rotation={[0, p.side > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}>
-    <mesh castShadow receiveShadow position={[0, 0.44, 0]} scale={[1.7, 0.07, 0.44]}>
+    <mesh castShadow={cast} receiveShadow position={[0, 0.44, 0]} scale={[1.7, 0.07, 0.44]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="#A9793F" roughness={0.85} />
     </mesh>
-    <mesh castShadow position={[0, 0.68, -0.2]} rotation={[0.18, 0, 0]} scale={[1.7, 0.4, 0.07]}>
+    <mesh castShadow={cast} position={[0, 0.68, -0.2]} rotation={[0.18, 0, 0]} scale={[1.7, 0.4, 0.07]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="#A9793F" roughness={0.85} />
     </mesh>
     {[-0.7, 0.7].map((x) => (
-      <mesh key={x} castShadow position={[x, 0.22, 0]} scale={[0.07, 0.44, 0.4]}>
+      <mesh key={x} castShadow={cast} position={[x, 0.22, 0]} scale={[0.07, 0.44, 0.4]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#3C4048" roughness={0.7} metalness={0.3} />
       </mesh>
@@ -453,15 +453,15 @@ const Cafe: React.FC<{p: Prop}> = ({p}) => {
   );
 };
 
-const BusStop: React.FC<{p: Prop}> = ({p}) => (
+const BusStop: React.FC<{p: Prop; cast?: boolean}> = ({p, cast = true}) => (
   <group position={[p.x, 0, p.z]} rotation={[0, p.side > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}>
     {[-1.1, 1.1].map((x) => (
-      <mesh key={x} castShadow position={[x, 1.1, 0]} scale={[0.07, 2.2, 0.07]}>
+      <mesh key={x} castShadow={cast} position={[x, 1.1, 0]} scale={[0.07, 2.2, 0.07]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#3C4048" roughness={0.5} metalness={0.4} />
       </mesh>
     ))}
-    <mesh castShadow position={[0, 2.24, 0.1]} scale={[2.7, 0.1, 0.9]}>
+    <mesh castShadow={cast} position={[0, 2.24, 0.1]} scale={[2.7, 0.1, 0.9]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="#4A5A66" roughness={0.5} metalness={0.3} />
     </mesh>
@@ -475,7 +475,7 @@ const BusStop: React.FC<{p: Prop}> = ({p}) => (
         metalness={0.1}
       />
     </mesh>
-    <mesh castShadow position={[0.7, 1.0, -0.34]} scale={[0.5, 0.7, 0.04]}>
+    <mesh castShadow={cast} position={[0.7, 1.0, -0.34]} scale={[0.5, 0.7, 0.04]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="#F3EADB" emissive="#FFD9A8" emissiveIntensity={0.5} />
     </mesh>
@@ -514,10 +514,10 @@ const Crate: React.FC<{p: Prop}> = ({p}) => (
   </group>
 );
 
-export const PropMesh: React.FC<{p: Prop}> = ({p}) => {
+export const PropMesh: React.FC<{p: Prop; cast?: boolean}> = ({p, cast = false}) => {
   switch (p.kind) {
     case 'bench':
-      return <Bench p={p} />;
+      return <Bench p={p} cast={cast} />;
     case 'bin':
       return <Bin p={p} />;
     case 'planter':
@@ -529,7 +529,7 @@ export const PropMesh: React.FC<{p: Prop}> = ({p}) => {
     case 'cafe':
       return <Cafe p={p} />;
     case 'busstop':
-      return <BusStop p={p} />;
+      return <BusStop p={p} cast={cast} />;
     case 'scooter':
       return <Scooter p={p} />;
     case 'crate':

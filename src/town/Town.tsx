@@ -9,6 +9,7 @@ import {BuildingMesh, CarMesh, CloudMesh, LampMesh, PropMesh, SunDisc, TreeMesh}
 import {Avatar} from './avatars';
 import {makeEnvironment, makePavingTexture, makeRoadTexture} from './textures';
 import {Post} from './post';
+import {budgetFor, type TownQuality} from './quality';
 
 const {fontFamily: cairo} = loadFont('normal', {weights: ['400', '800'], subsets: ['latin']});
 
@@ -118,8 +119,13 @@ const Environment: React.FC = () => {
   return null;
 };
 
-const TownWorld: React.FC<{frame: number; total: number}> = ({frame, total}) => {
+const TownWorld: React.FC<{frame: number; total: number; quality?: TownQuality}> = ({
+  frame,
+  total,
+  quality,
+}) => {
   const town = useMemo(() => buildTown(), []);
+  const budget = budgetFor(quality);
   const {palette} = town;
 
   const road = useMemo(() => makeRoadTexture(), []);
@@ -148,8 +154,8 @@ const TownWorld: React.FC<{frame: number; total: number}> = ({frame, total}) => 
         position={[SUN.x, SUN.y, SUN.z]}
         intensity={4.2}
         color="#FFC082"
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
+        shadow-mapSize-width={budget.shadowMapSize}
+        shadow-mapSize-height={budget.shadowMapSize}
         shadow-camera-left={-28}
         shadow-camera-right={28}
         shadow-camera-top={34}
@@ -232,7 +238,7 @@ const TownWorld: React.FC<{frame: number; total: number}> = ({frame, total}) => 
         <LampMesh key={l.id} l={l} />
       ))}
       {town.props.map((p) => (
-        <PropMesh key={p.id} p={p} />
+        <PropMesh key={p.id} p={p} cast={budget.propShadows} />
       ))}
       {town.clouds.map((c) => (
         <CloudMesh key={c.id} c={c} offset={t * 3.0 * c.drift} />
@@ -259,15 +265,16 @@ const RenderKick: React.FC = () => {
   return null;
 };
 
-const TownInner: React.FC<{frame: number; total: number; focus: number}> = ({
-  frame,
-  total,
-  focus,
-}) => (
+const TownInner: React.FC<{
+  frame: number;
+  total: number;
+  focus: number;
+  quality?: TownQuality;
+}> = ({frame, total, focus, quality}) => (
   <>
     <CameraRig frame={frame} total={total} />
-    <TownWorld frame={frame} total={total} />
-    <Post focusDistance={focus} />
+    <TownWorld frame={frame} total={total} quality={quality} />
+    <Post focusDistance={focus} quality={quality} />
     <RenderKick />
   </>
 );
@@ -293,7 +300,7 @@ if (typeof document !== 'undefined') {
   }
 }
 
-export const Town: React.FC = () => {
+export const Town: React.FC<{quality?: TownQuality}> = ({quality = 'fast'}) => {
   const frame = useCurrentFrame();
   const {width, height, durationInFrames} = useVideoConfig();
   const t = durationInFrames <= 1 ? 0 : frame / (durationInFrames - 1);
@@ -331,7 +338,7 @@ export const Town: React.FC = () => {
         }}
         style={{position: 'absolute', inset: 0}}
       >
-        <TownInner frame={frame} total={durationInFrames} focus={focus} />
+        <TownInner frame={frame} total={durationInFrames} focus={focus} quality={quality} />
       </ThreeCanvas>
 
       {/* title */}
