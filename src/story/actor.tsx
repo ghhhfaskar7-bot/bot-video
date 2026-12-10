@@ -166,8 +166,16 @@ export const Actor: React.FC<{spec: ActorSpec; time: number}> = ({spec, time}) =
             />
             <group position={[0, -ARM_H, 0]} rotation={[pose.elbow[i], 0, 0]}>
               <mesh
-                geometry={box(ARM_W, ARM_H * 0.85, ARM_W)}
-                position={[0, -ARM_H * 0.42, 0]}
+                geometry={box(ARM_W * 0.88, ARM_H * 0.72, ARM_W * 0.88)}
+                position={[0, -ARM_H * 0.36, 0]}
+                material={materials.skin}
+                castShadow
+                receiveShadow={!shadowOnly}
+              />
+              {/* the hand: a block at the wrist, so the arm ends in something */}
+              <mesh
+                geometry={box(ARM_W * 0.96, ARM_W * 0.92, ARM_W * 1.25)}
+                position={[0, -ARM_H * 0.76, 0.005]}
                 material={materials.skin}
                 castShadow
                 receiveShadow={!shadowOnly}
