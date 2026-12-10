@@ -204,8 +204,8 @@ export const Actor: React.FC<{spec: ActorSpec; time: number}> = ({spec, time}) =
         )}
         {spec.hair !== 'bald' && spec.hair !== 'buzz' && (
           <mesh
-            geometry={box(HEAD + 0.02, HEAD * 0.92, 0.06)}
-            position={[0, HEAD * 0.12, -HEAD / 2 - 0.01]}
+            geometry={box(HEAD + 0.02, HEAD * 1.0, 0.06)}
+            position={[0, HEAD * 0.02, -HEAD / 2 - 0.01]}
             material={materials.hair}
             castShadow
           />
