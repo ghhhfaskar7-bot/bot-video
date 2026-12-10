@@ -95,23 +95,32 @@ const ShadowFigure: React.FC<{x?: number; height?: number; sway?: number; opacit
   opacity = 0.9,
 }) => {
   const tex = useMemo(() => {
+    // A shadow, not a figure: a head a little too long, shoulders that slope,
+    // arms hanging past where arms end, legs with daylight between them. One
+    // silhouette, so it reads at a glance on a lit door.
     const c = document.createElement('canvas');
-    c.width = 160;
-    c.height = 320;
+    c.width = 200;
+    c.height = 400;
     const ctx = c.getContext('2d')!;
-    ctx.clearRect(0, 0, 160, 320);
-    ctx.filter = 'blur(4px)';
-    ctx.fillStyle = 'rgba(0,0,0,0.94)';
-    // head
-    ctx.fillRect(58, 18, 44, 46);
-    // shoulders and torso, slightly too wide and too tall to be comfortable
-    ctx.fillRect(44, 62, 72, 110);
-    // arms hanging past where arms end
-    ctx.fillRect(30, 70, 16, 132);
-    ctx.fillRect(114, 70, 16, 132);
-    // legs
-    ctx.fillRect(56, 168, 20, 150);
-    ctx.fillRect(86, 168, 20, 150);
+    ctx.clearRect(0, 0, 200, 400);
+    ctx.filter = 'blur(3px)';
+    ctx.fillStyle = 'rgba(0,0,0,1)';
+    const poly = (pts: number[][]) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (const q of pts.slice(1)) ctx.lineTo(q[0], q[1]);
+      ctx.closePath();
+      ctx.fill();
+    };
+    ctx.beginPath();
+    ctx.ellipse(100, 58, 27, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(90, 84, 20, 18);
+    poly([[58, 100], [142, 100], [128, 246], [72, 246]]);
+    poly([[46, 104], [58, 100], [70, 250], [56, 252]]);
+    poly([[154, 104], [142, 100], [130, 250], [144, 252]]);
+    poly([[74, 244], [98, 244], [96, 400], [70, 400]]);
+    poly([[102, 244], [126, 244], [130, 400], [104, 400]]);
     ctx.filter = 'none';
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -119,8 +128,8 @@ const ShadowFigure: React.FC<{x?: number; height?: number; sway?: number; opacit
   }, []);
 
   return (
-    <mesh position={[x + sway * 0.06, height / 2, 0.3]}>
-      <planeGeometry args={[height * 0.62, height]} />
+    <mesh position={[x + sway * 0.05, height / 2, 0.13]}>
+      <planeGeometry args={[height * 0.5, height]} />
       <meshBasicMaterial map={tex} transparent opacity={opacity} depthWrite={false} />
     </mesh>
   );

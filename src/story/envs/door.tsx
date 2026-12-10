@@ -45,8 +45,8 @@ export const Door: React.FC<{
             <React.Fragment key={i}>
               <mesh geometry={box(width * 0.6, height * 0.28, 0.015)} position={[0, height * 0.69, z]} material={mat(shade(wood, -0.1), {roughness: 0.92})} castShadow />
               <mesh geometry={box(width * 0.6, height * 0.28, 0.015)} position={[0, height * 0.3, z]} material={mat(shade(wood, -0.1), {roughness: 0.92})} castShadow />
-              <mesh geometry={box(width * 0.66, height * 0.32, 0.008)} position={[0, height * 0.69, z * 1.02]} material={mat(shade(wood, 0.05), {roughness: 0.8})} />
-              <mesh geometry={box(width * 0.66, height * 0.32, 0.008)} position={[0, height * 0.3, z * 1.02]} material={mat(shade(wood, 0.05), {roughness: 0.8})} />
+              <mesh geometry={box(width * 0.66, height * 0.32, 0.008)} position={[0, height * 0.69, z * 1.02]} material={mat(shade(wood, -0.16), {roughness: 0.85})} />
+              <mesh geometry={box(width * 0.66, height * 0.32, 0.008)} position={[0, height * 0.3, z * 1.02]} material={mat(shade(wood, -0.16), {roughness: 0.85})} />
             </React.Fragment>
           ))}
           {/* handle */}
