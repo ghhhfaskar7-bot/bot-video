@@ -110,7 +110,7 @@ jobs:
           {
             echo "scene=${{ matrix.scene }}"
             echo "render_seconds=${{ steps.render.outputs.render_seconds }}"
-            npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
               -show_entries format=duration -of default=noprint_wrappers=1 out/scene.mp4
           } | tee out/info.txt
 
@@ -139,6 +139,11 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # The runner has no system ffmpeg; installing it is cheaper and less
+      # surprising than reaching for the CLI's bundled binary.
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - uses: actions/download-artifact@v4
         with:
           path: out/scenes
@@ -154,8 +159,8 @@ jobs:
             fi
           done
           cat out/list.txt
-          npx remotion ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy out/story-silent.mp4
-          npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 out/story-silent.mp4
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy out/story-silent.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/story-silent.mp4
 
       - name: Generate the score and lay it under the narration
         run: |
@@ -165,10 +170,10 @@ jobs:
           TOTAL=$(sed 's/total=//' out/total.txt)
           echo "story length: $TOTAL s, knock cues: $CUES"
           node scripts/music.mjs --duration "$TOTAL" --out out/music.wav --knocks "$CUES"
-          npx remotion ffmpeg -y -v error -i out/story-silent.mp4 -i out/music.wav \
+          ffmpeg -y -v error -i out/story-silent.mp4 -i out/music.wav \
             -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:weights=1 0.42[a]" \
             -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest out/story.mp4
-          npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate \
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate \
             -show_entries format=duration,size -of default=noprint_wrappers=1 out/story.mp4 | tee out/info.txt
 
       - uses: actions/upload-artifact@v4
