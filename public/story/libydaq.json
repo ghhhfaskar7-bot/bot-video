@@ -2,8 +2,8 @@
   "id": "libydaq",
   "title": "اللي بيدق",
   "fps": 30,
-  "width": 576,
-  "height": 1024,
+  "width": 1080,
+  "height": 1920,
   "audioDir": "audio/story/libydaq",
   "scenes": [
     {
