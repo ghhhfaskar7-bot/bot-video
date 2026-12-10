@@ -40,6 +40,92 @@ const Glow: React.FC<{position: [number, number, number]; size: number; color: s
   );
 };
 
+
+/**
+ * A spot whose target actually points where you asked.
+ *
+ * R3F's `target-position` prop moves the light's target object, but that object
+ * is not in the scene graph, so its world matrix never updates and the beam
+ * keeps aiming at the origin. Building the light by hand and parenting the
+ * target to it is the reliable version.
+ */
+const Spot: React.FC<{
+  position: [number, number, number];
+  target: [number, number, number];
+  color: string;
+  intensity: number;
+  angle: number;
+  penumbra?: number;
+  distance?: number;
+  shadow?: boolean;
+}> = ({position, target, color, intensity, angle, penumbra = 0.55, distance = 20, shadow = true}) => {
+  const light = useMemo(() => {
+    const l = new THREE.SpotLight(color, intensity, distance, angle, penumbra, 2);
+    l.position.set(position[0], position[1], position[2]);
+    l.target.position.set(target[0] - position[0], target[1] - position[1], target[2] - position[2]);
+    l.add(l.target);
+    if (shadow) {
+      l.castShadow = true;
+      l.shadow.mapSize.set(1024, 1024);
+      l.shadow.camera.near = 0.4;
+      l.shadow.camera.far = Math.max(12, distance);
+      l.shadow.bias = -0.0015;
+      l.shadow.normalBias = 0.03;
+    }
+    return l;
+  }, [position[0], position[1], position[2], target[0], target[1], target[2], color, intensity, angle, penumbra, distance, shadow]);
+  return <primitive object={light} />;
+};
+
+
+/**
+ * The shadow on the door.
+ *
+ * The direction is that whatever is outside is never seen, only its shadow, so
+ * the shadow is the actor: a silhouette drawn on a canvas and laid on the door,
+ * with the edges blurred the way a shadow from a lamp at a distance is. It is
+ * also the one part of this shot that has to be readable on every frame, which
+ * is easier to guarantee with a texture than with a shadow map and a light
+ * frustum.
+ */
+const ShadowFigure: React.FC<{x?: number; height?: number; sway?: number; opacity?: number}> = ({
+  x = -1.3,
+  height = 2.9,
+  sway = 0,
+  opacity = 0.9,
+}) => {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = 160;
+    c.height = 320;
+    const ctx = c.getContext('2d')!;
+    ctx.clearRect(0, 0, 160, 320);
+    ctx.filter = 'blur(4px)';
+    ctx.fillStyle = 'rgba(0,0,0,0.94)';
+    // head
+    ctx.fillRect(58, 18, 44, 46);
+    // shoulders and torso, slightly too wide and too tall to be comfortable
+    ctx.fillRect(44, 62, 72, 110);
+    // arms hanging past where arms end
+    ctx.fillRect(30, 70, 16, 132);
+    ctx.fillRect(114, 70, 16, 132);
+    // legs
+    ctx.fillRect(56, 168, 20, 150);
+    ctx.fillRect(86, 168, 20, 150);
+    ctx.filter = 'none';
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+
+  return (
+    <mesh position={[x + sway * 0.06, height / 2, 0.3]}>
+      <planeGeometry args={[height * 0.62, height]} />
+      <meshBasicMaterial map={tex} transparent opacity={opacity} depthWrite={false} />
+    </mesh>
+  );
+};
+
 const Puddle: React.FC<{position: [number, number, number]; scale: [number, number]; rot?: number}> = ({
   position,
   scale,
@@ -47,7 +133,7 @@ const Puddle: React.FC<{position: [number, number, number]; scale: [number, numb
 }) => (
   <mesh position={[position[0], 0.012, position[2]]} rotation={[-Math.PI / 2, 0, rot]} scale={[scale[0], scale[1], 1]}>
     <circleGeometry args={[1, 20]} />
-    <meshStandardMaterial color="#0A1018" roughness={0.06} metalness={0.85} envMapIntensity={2.2} />
+    <meshStandardMaterial color="#33465C" roughness={0.22} metalness={0.25} envMapIntensity={1.6} />
   </mesh>
 );
 
@@ -124,6 +210,9 @@ export const Street: React.FC<{state?: Record<string, number | string | boolean>
         {/* door, slightly recessed */}
         <group position={[-1.3, 0.02, 0.22]}>
           <Door open={doorOpen} hinge={-1} underLight={0} wood="#4E3320" />
+          {Number(state.shadowFigure ?? 0) > 0 && (
+            <ShadowFigure x={0} height={Number(state.shadowHeight ?? 2.9)} sway={Math.sin(time * 0.7)} opacity={Number(state.shadowFigure)} />
+          )}
           {/* porch light above the door */}
           <mesh position={[0, 2.55, 0.16]} material={mat('#2A2622', {roughness: 0.7})} castShadow>
             <boxGeometry args={[0.22, 0.12, 0.2]} />
@@ -218,27 +307,36 @@ export const Street: React.FC<{state?: Record<string, number | string | boolean>
           {lampOn > 0.01 && (
             <>
               <pointLight color="#FFD3A0" intensity={34 * lampOn * flicker} distance={20} decay={2} />
-              <spotLight
+              <Spot
+                position={[2.35, 4.0, -5.2]}
+                target={[1.2, 0, -7.4]}
                 color="#FFD3A0"
                 intensity={70 * lampOn * flicker}
                 distance={22}
                 angle={0.85}
-                penumbra={0.55}
-                decay={2}
-                position={[0, -0.1, 0]}
-                target-position={[0.1, -4.2, -2.8]}
-                castShadow
-                shadow-mapSize-width={1024}
-                shadow-mapSize-height={1024}
-                shadow-camera-near={0.4}
-                shadow-camera-far={22}
-                shadow-bias={-0.0015}
-                shadow-normalBias={0.03}
               />
             </>
           )}
         </group>
       </group>
+
+      {/* the reveal: a cold spot down the alley, aimed along the door, so anything
+          standing in front of it throws a long shadow across the door */}
+      {Number(state.shadowLight ?? 0) > 0 && (
+        <group position={[-0.6, 0, -3.4]}>
+          <mesh geometry={box(0.1, 1.8, 0.1)} position={[0, 0.9, 0]} material={mat('#2A2723', {roughness: 0.8})} castShadow />
+          <mesh geometry={box(0.22, 0.16, 0.24)} position={[0, 1.78, 0]} material={mat('#2A2723', {roughness: 0.8})} castShadow />
+          <Spot
+            position={[-0.6, 1.75, -3.4]}
+            target={[-1.25, 1.5, -7.95]}
+            color="#C6D8F2"
+            intensity={34}
+            distance={16}
+            angle={0.5}
+            penumbra={0.45}
+          />
+        </group>
+      )}
 
       {/* clutter along the right wall */}
       {crates.map((c, i) => (
