@@ -91,7 +91,7 @@ jobs:
             echo "render_seconds=${{ steps.render.outputs.seconds }}"
             echo "concurrency=${{ inputs.concurrency }}"
             echo "gl=swangle"
-            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
               -show_entries format=duration,size -of default=noprint_wrappers=1 out/town.mp4
           } | tee out/info.txt
           cat out/info.txt >> "$GITHUB_STEP_SUMMARY"
