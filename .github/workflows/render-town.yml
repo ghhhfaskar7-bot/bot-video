@@ -1,0 +1,108 @@
+name: render-town
+run-name: town ${{ inputs.job_id }}
+
+# 3D (three.js) renders need WebGL. GitHub's runners have no GPU, so every
+# Chrome call here passes --gl=swangle: ANGLE on top of SwiftShader, which is
+# Chromium's software rasteriser. --gl=angle (the desktop default) fails on
+# Actions because there is no GPU to talk to.
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Unique id for this render (the bot sets it)
+        required: false
+        default: manual
+      composition:
+        description: 3D composition to render
+        required: false
+        default: BlockyTown
+      still_frame:
+        description: Frame number for the still image
+        required: false
+        default: '120'
+      concurrency:
+        description: Parallel Chrome tabs (software GL is CPU-bound)
+        required: false
+        default: '4'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-town-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Chrome libraries + fonts
+        run: |
+          sudo apt-get update -qq
+          for p in libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2 \
+                   libpangocairo-1.0-0 libxkbcommon0 libxdamage1 libxrandr2 libxcomposite1 \
+                   libxfixes3 libxext6 libxi6 libpango-1.0-0 libdrm2 libgl1 libegl1 \
+                   fonts-noto-core fonts-noto-color-emoji; do
+            sudo apt-get install -y -qq --no-install-recommends "$p" \
+              || sudo apt-get install -y -qq --no-install-recommends "${p}t64" \
+              || true
+          done
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Chrome for Remotion
+        run: npx remotion browser ensure
+
+      - name: Render the 3D composition
+        id: render
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          npx remotion render src/index.ts "${{ inputs.composition }}" out/town.mp4 \
+            --gl=swangle \
+            --concurrency="${{ inputs.concurrency }}" \
+            --timeout=180000 \
+            --log=verbose \
+            --overwrite
+          END=$(date +%s)
+          echo "seconds=$((END-START))" >> "$GITHUB_OUTPUT"
+          echo "render_seconds=$((END-START))" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Render a still frame
+        run: |
+          npx remotion still src/index.ts "${{ inputs.composition }}" out/town-still.png \
+            --frame="${{ inputs.still_frame }}" \
+            --gl=swangle \
+            --timeout=180000
+
+      - name: Probe the mp4
+        run: |
+          {
+            echo "composition=${{ inputs.composition }}"
+            echo "render_seconds=${{ steps.render.outputs.seconds }}"
+            echo "concurrency=${{ inputs.concurrency }}"
+            echo "gl=swangle"
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+              -show_entries format=duration,size -of default=noprint_wrappers=1 out/town.mp4
+          } | tee out/info.txt
+          cat out/info.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload mp4 + still
+        uses: actions/upload-artifact@v4
+        with:
+          name: town-${{ inputs.job_id }}
+          path: |
+            out/town.mp4
+            out/town-still.png
+            out/info.txt
+          if-no-files-found: error
+          retention-days: 7

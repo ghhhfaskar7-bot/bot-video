@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {BotVideo} from './Video';
 import {Kinetic, type KineticProps} from './Kinetic';
+import {Town} from './town/Town';
 import {kineticLandscape, kineticVertical} from './kinetic-defaults';
 import {normalizeProps} from './normalize';
 import {buildTimeline, overlapFor} from './timeline';
@@ -48,6 +49,14 @@ export const RemotionRoot: React.FC = () => {
       }}
     />
     <KineticCompositions />
+    <Composition
+      id="BlockyTown"
+      component={Town}
+      durationInFrames={210}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
     </>
   );
 };
