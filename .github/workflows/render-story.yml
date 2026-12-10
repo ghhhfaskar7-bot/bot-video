@@ -172,8 +172,12 @@ jobs:
           TOTAL=$(sed 's/total=//' out/total.txt)
           echo "story length: $TOTAL s, knock cues: $CUES"
           node scripts/music.mjs --duration "$TOTAL" --out out/music.wav --knocks "$CUES"
+          # The end card has no audio of its own, so the joined narration track
+          # ends before the picture does. amix with duration=first then -shortest
+          # trims the film to the narration and eats the end card; pad the
+          # narration first and let the mix run to the longer input.
           ffmpeg -y -v error -i out/story-silent.mp4 -i out/music.wav \
-            -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:weights=1 0.42[a]" \
+            -filter_complex "[0:a]apad[a0];[a0][1:a]amix=inputs=2:duration=longest:weights=1 0.42[a]" \
             -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest out/story.mp4
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate \
             -show_entries format=duration,size -of default=noprint_wrappers=1 out/story.mp4 | tee out/info.txt
