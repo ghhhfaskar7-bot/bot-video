@@ -39,6 +39,7 @@ export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
     ao.configuration.aoRadius = 1.25;
     ao.configuration.intensity = 2.6;
     ao.configuration.distanceFalloff = 1;
+    ao.configuration.denoiseIterations = 1;
     ao.configuration.color = new THREE.Color('#0D0910');
     composer.addPass(ao);
 
@@ -46,7 +47,7 @@ export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
       focusDistance,
       focalLength: 0.055,
       bokehScale: 1.3,
-      resolutionScale: 0.5,
+      resolutionScale: 0.4,
     });
     composer.addPass(new EffectPass(camera, dof));
 
@@ -56,7 +57,7 @@ export const Post: React.FC<{focusDistance: number}> = ({focusDistance}) => {
       luminanceSmoothing: 0.18,
       mipmapBlur: true,
       radius: 0.5,
-      levels: 6,
+      levels: 5,
     });
     composer.addPass(new EffectPass(camera, bloom));
 

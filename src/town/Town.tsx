@@ -148,8 +148,8 @@ const TownWorld: React.FC<{frame: number; total: number}> = ({frame, total}) => 
         position={[SUN.x, SUN.y, SUN.z]}
         intensity={4.2}
         color="#FFC082"
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-left={-28}
         shadow-camera-right={28}
         shadow-camera-top={34}

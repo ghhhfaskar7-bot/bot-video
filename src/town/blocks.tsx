@@ -358,11 +358,11 @@ const Bench: React.FC<{p: Prop}> = ({p}) => (
 
 const Bin: React.FC<{p: Prop}> = ({p}) => (
   <group position={[p.x, 0, p.z]}>
-    <mesh castShadow receiveShadow position={[0, 0.42, 0]} scale={[0.26, 0.84, 0.26]}>
+    <mesh receiveShadow position={[0, 0.42, 0]} scale={[0.26, 0.84, 0.26]}>
       <cylinderGeometry args={[1, 0.92, 1, 10]} />
       <meshStandardMaterial color="#3E5A48" roughness={0.75} metalness={0.2} />
     </mesh>
-    <mesh castShadow position={[0, 0.87, 0]} scale={[0.28, 0.06, 0.28]}>
+    <mesh position={[0, 0.87, 0]} scale={[0.28, 0.06, 0.28]}>
       <cylinderGeometry args={[1, 1, 1, 10]} />
       <meshStandardMaterial color="#2C3F33" roughness={0.7} />
     </mesh>
@@ -374,11 +374,11 @@ const Planter: React.FC<{p: Prop}> = ({p}) => {
   const green = useMemo(() => (rand() > 0.5 ? '#6FA35A' : '#5E8E4E'), [rand]);
   return (
     <group position={[p.x, 0, p.z]}>
-      <mesh castShadow receiveShadow position={[0, 0.22, 0]} scale={[0.62, 0.44, 0.62]}>
+      <mesh receiveShadow position={[0, 0.22, 0]} scale={[0.62, 0.44, 0.62]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#B8A48C" roughness={0.95} />
       </mesh>
-      <mesh castShadow position={[0, 0.62, 0]} scale={[0.34, 0.34, 0.34]}>
+      <mesh position={[0, 0.62, 0]} scale={[0.34, 0.34, 0.34]}>
         <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial color={green} roughness={0.9} flatShading />
       </mesh>
@@ -388,15 +388,15 @@ const Planter: React.FC<{p: Prop}> = ({p}) => {
 
 const Hydrant: React.FC<{p: Prop}> = ({p}) => (
   <group position={[p.x, 0, p.z]}>
-    <mesh castShadow position={[0, 0.24, 0]} scale={[0.13, 0.48, 0.13]}>
+    <mesh position={[0, 0.24, 0]} scale={[0.13, 0.48, 0.13]}>
       <cylinderGeometry args={[1, 1.1, 1, 8]} />
       <meshStandardMaterial color="#C9553F" roughness={0.6} />
     </mesh>
-    <mesh castShadow position={[0, 0.5, 0]} scale={[0.1, 0.08, 0.1]}>
+    <mesh position={[0, 0.5, 0]} scale={[0.1, 0.08, 0.1]}>
       <cylinderGeometry args={[1, 1, 1, 8]} />
       <meshStandardMaterial color="#A83F30" roughness={0.6} />
     </mesh>
-    <mesh castShadow position={[0, 0.32, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.07, 0.3, 0.07]}>
+    <mesh position={[0, 0.32, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.07, 0.3, 0.07]}>
       <cylinderGeometry args={[1, 1, 1, 8]} />
       <meshStandardMaterial color="#C9553F" roughness={0.6} />
     </mesh>
@@ -405,7 +405,7 @@ const Hydrant: React.FC<{p: Prop}> = ({p}) => (
 
 const Bollard: React.FC<{p: Prop}> = ({p}) => (
   <group position={[p.x, 0, p.z]}>
-    <mesh castShadow receiveShadow position={[0, 0.34, 0]} scale={[0.075, 0.68, 0.075]}>
+    <mesh receiveShadow position={[0, 0.34, 0]} scale={[0.075, 0.68, 0.075]}>
       <cylinderGeometry args={[1, 1, 1, 8]} />
       <meshStandardMaterial color="#3C4048" roughness={0.55} metalness={0.35} />
     </mesh>
@@ -503,11 +503,11 @@ const Scooter: React.FC<{p: Prop}> = ({p}) => (
 
 const Crate: React.FC<{p: Prop}> = ({p}) => (
   <group position={[p.x, 0, p.z]} rotation={[0, p.rot, 0]}>
-    <mesh castShadow receiveShadow position={[0, 0.22, 0]} scale={[0.44, 0.44, 0.44]}>
+    <mesh receiveShadow position={[0, 0.22, 0]} scale={[0.44, 0.44, 0.44]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="#A9793F" roughness={0.95} />
     </mesh>
-    <mesh castShadow position={[0.16, 0.58, 0.1]} scale={[0.3, 0.3, 0.3]}>
+    <mesh position={[0.16, 0.58, 0.1]} scale={[0.3, 0.3, 0.3]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="#8E6633" roughness={0.95} />
     </mesh>
