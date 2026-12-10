@@ -72,7 +72,7 @@ export const Post: React.FC<{focusDistance: number; quality?: TownQuality}> = ({
   }, [gl, scene, camera, size.width, size.height, budget]);
 
   // focus follows the hero in, and the town behind stays soft the whole way
-  parts.dof.focusDistance = focusDistance;
+  (parts.dof as unknown as {focusDistance: number}).focusDistance = focusDistance;
 
   useFrame((_, delta) => {
     parts.composer.render(delta);

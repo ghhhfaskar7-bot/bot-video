@@ -1,0 +1,182 @@
+name: render-story
+run-name: story ${{ inputs.job_id }}
+
+# One scene per runner, in parallel, then concatenate. A 50 second story at the
+# current cost of the 3D pass (roughly 12 s per frame at 1080x1920, ~3 s at
+# 576x1024) cannot be one job inside a 45 minute timeout; nine jobs of six
+# seconds each can, and they finish together.
+#
+# WebGL on a runner with no GPU: --gl=swangle is ANGLE on SwiftShader. --gl=angle
+# fails there, because there is no GPU to talk to.
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Unique id for this render (the bot sets it)
+        required: false
+        default: manual
+      story:
+        description: Story id, matching public/story/<id>.json
+        required: false
+        default: libydaq
+      scene_indices:
+        description: JSON array of scene indices to render
+        required: false
+        default: '[0,1,2,3,4,5,6,7,8]'
+      quality:
+        description: 'fast (fits the timeout) or full (2048 shadows, full post)'
+        required: false
+        default: fast
+      concurrency:
+        description: Parallel Chrome tabs per runner (software GL is CPU-bound)
+        required: false
+        default: '4'
+      still_frame:
+        description: Frame rendered as a still for review, per scene
+        required: false
+        default: '40'
+      assemble:
+        description: Concatenate the scenes and lay the score under them
+        required: false
+        default: 'true'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-story-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        scene: ${{ fromJSON(inputs.scene_indices) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Chrome libraries + fonts
+        run: |
+          sudo apt-get update -qq
+          for p in libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2 \
+                   libpangocairo-1.0-0 libxkbcommon0 libxdamage1 libxrandr2 libxcomposite1 \
+                   libxfixes3 libxext6 libxi6 libpango-1.0-0 libdrm2 libgl1 libegl1 \
+                   fonts-noto-core fonts-noto-color-emoji; do
+            sudo apt-get install -y -qq --no-install-recommends "$p" \
+              || sudo apt-get install -y -qq --no-install-recommends "${p}t64" \
+              || true
+          done
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Chrome for Remotion
+        run: npx remotion browser ensure
+
+      - name: Render scene ${{ matrix.scene }}
+        id: render
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          npx remotion render src/index.ts StoryScene out/scene.mp4 \
+            --props="{\"storyId\":\"${{ inputs.story }}\",\"sceneIndex\":${{ matrix.scene }},\"quality\":\"${{ inputs.quality }}\"}" \
+            --gl=swangle \
+            --concurrency="${{ inputs.concurrency }}" \
+            --timeout=240000 \
+            --log=info \
+            --overwrite
+          END=$(date +%s)
+          echo "render_seconds=$((END-START))" >> "$GITHUB_OUTPUT"
+
+      - name: Still of scene ${{ matrix.scene }}
+        run: |
+          npx remotion still src/index.ts StoryScene out/scene-still.png \
+            --props="{\"storyId\":\"${{ inputs.story }}\",\"sceneIndex\":${{ matrix.scene }},\"quality\":\"${{ inputs.quality }}\"}" \
+            --frame="${{ inputs.still_frame }}" \
+            --gl=swangle \
+            --timeout=240000
+
+      - name: Probe
+        run: |
+          {
+            echo "scene=${{ matrix.scene }}"
+            echo "render_seconds=${{ steps.render.outputs.render_seconds }}"
+            npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+              -show_entries format=duration -of default=noprint_wrappers=1 out/scene.mp4
+          } | tee out/info.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.scene }}
+          path: |
+            out/scene.mp4
+            out/scene-still.png
+            out/info.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    if: ${{ inputs.assemble == 'true' }}
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: out/scenes
+          pattern: scene-*
+
+      - name: Concatenate in scene order
+        run: |
+          set -euo pipefail
+          : > out/list.txt
+          for i in $(seq 0 40); do
+            if [ -f "out/scenes/scene-$i/scene.mp4" ]; then
+              echo "file 'scene-$i/scene.mp4'" >> out/list.txt
+            fi
+          done
+          cat out/list.txt
+          npx remotion ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy out/story-silent.mp4
+          npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 out/story-silent.mp4
+
+      - name: Generate the score and lay it under the narration
+        run: |
+          set -euo pipefail
+          CUES=$(node scripts/story-cues.mjs --story "public/story/${{ inputs.story }}.json" \
+                   --timings "public/story/${{ inputs.story }}.timings.json" 2> out/total.txt)
+          TOTAL=$(sed 's/total=//' out/total.txt)
+          echo "story length: $TOTAL s, knock cues: $CUES"
+          node scripts/music.mjs --duration "$TOTAL" --out out/music.wav --knocks "$CUES"
+          npx remotion ffmpeg -y -v error -i out/story-silent.mp4 -i out/music.wav \
+            -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:weights=1 0.42[a]" \
+            -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest out/story.mp4
+          npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 out/story.mp4 | tee out/info.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-${{ inputs.job_id }}
+          path: |
+            out/story.mp4
+            out/info.txt
+            out/scenes/scene-*/scene-still.png
+          if-no-files-found: error
+          retention-days: 7

@@ -4,6 +4,8 @@ import {BotVideo} from './Video';
 import {Kinetic, type KineticProps} from './Kinetic';
 import {Town} from './town/Town';
 import {kineticLandscape, kineticVertical} from './kinetic-defaults';
+import {StoryScene, type StorySceneProps} from './story/Scene';
+import {getSceneDuration, getStory, getStoryDuration} from './story/registry';
 import {normalizeProps} from './normalize';
 import {buildTimeline, overlapFor} from './timeline';
 import {defaultProps} from './defaults';
@@ -48,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
         };
       }}
     />
+    <StoryCompositions />
     <KineticCompositions />
     <Composition
       id="BlockyTown"
@@ -61,6 +64,52 @@ export const RemotionRoot: React.FC = () => {
     </>
   );
 };
+
+/**
+ * StoryScene renders exactly one scene, chosen by props, so a CI job can render
+ * one scene per runner. StoryFull renders the whole story in one pass, which is
+ * only worth it for a preview: a two minute story is two minutes of frames.
+ */
+const StoryCompositions: React.FC = () => (
+  <>
+    <Composition
+      id="StoryScene"
+      component={StoryScene}
+      durationInFrames={180}
+      fps={30}
+      width={576}
+      height={1024}
+      defaultProps={{storyId: 'libydaq', sceneIndex: 0, quality: 'fast'} as StorySceneProps}
+      calculateMetadata={({props}) => {
+        const story = getStory(props.storyId);
+        return {
+          durationInFrames: Math.max(1, Math.round(getSceneDuration(props.storyId, props.sceneIndex) * story.fps)),
+          fps: story.fps,
+          width: story.width,
+          height: story.height,
+        };
+      }}
+    />
+    <Composition
+      id="StoryFull"
+      component={StoryScene}
+      durationInFrames={1800}
+      fps={30}
+      width={576}
+      height={1024}
+      defaultProps={{storyId: 'libydaq', sceneIndex: 0, quality: 'fast'} as StorySceneProps}
+      calculateMetadata={({props}) => {
+        const story = getStory(props.storyId);
+        return {
+          durationInFrames: Math.max(1, Math.round(getStoryDuration(props.storyId) * story.fps)),
+          fps: story.fps,
+          width: story.width,
+          height: story.height,
+        };
+      }}
+    />
+  </>
+);
 
 const KineticCompositions: React.FC = () => (
   <>
