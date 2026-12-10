@@ -1,15 +1,18 @@
 # BlockyTown: 3D rendered from code, in the cloud
 
-A low-poly blocky town, built entirely from code with three.js inside a Remotion
-composition, rendered on GitHub Actions with no GPU.
+A low-poly blocky town with blocky avatars, built entirely from code with
+three.js inside a Remotion composition, rendered on GitHub Actions with no GPU.
 
 ## What is in here
 
 | File | What it does |
 | --- | --- |
-| `src/town/Town.tsx` | The composition: `ThreeCanvas`, lights, camera move, DOM overlay |
-| `src/town/layout.ts` | The town itself: buildings, trees, cars, lamps, clouds, road |
-| `src/town/blocks.tsx` | The meshes: buildings, trees, cars, lamps, clouds, the character |
+| `src/town/Town.tsx` | The composition: canvas, lights, sky, camera move, DOM overlay |
+| `src/town/layout.ts` | The town itself: buildings, props, cars, lamps, clouds, avatars |
+| `src/town/blocks.tsx` | The meshes: buildings, trees, cars, lamps, street furniture |
+| `src/town/avatars.tsx` | The blocky characters |
+| `src/town/textures.ts` | Canvas textures: facades, windows, paving, asphalt, faces, sky env |
+| `src/town/post.tsx` | The postprocessing chain |
 | `src/town/rng.ts` | Seeded random numbers, so the town is identical in every frame |
 
 Composition id `BlockyTown`, 1080x1920, 30 fps, 210 frames (7s), no audio.
@@ -31,13 +34,29 @@ The composition logs the backend it got, so the render log always shows it:
 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 ```
 
+## Light and post
+
+One shadow-casting key light (the sunset) with a 2048 shadow map, a cool fill
+from the camera side, a warm bounce off the road, and a PMREM environment made
+from a small gradient, so the shaded sides are blue rather than black.
+
+The chain is `postprocessing` driven from `src/town/post.tsx`:
+
+```
+scene -> N8AO (contact shadows) -> depth of field -> bloom -> FXAA
+```
+
+It is built with the raw `postprocessing` API rather than the React wrapper:
+the wrapper creates its composer in an effect, and Remotion advances the frame
+before that effect runs, which renders a still blank.
+
 ## Render it
 
 Locally (needs Chrome, no GPU needed):
 
 ```bash
 npx remotion render src/index.ts BlockyTown out/town.mp4 --gl=swangle --concurrency=4 --timeout=180000
-npx remotion still src/index.ts BlockyTown out/town-still.png --frame=120 --gl=swangle
+npx remotion still src/index.ts BlockyTown out/town-still.png --frame=200 --gl=swangle
 ```
 
 In the cloud: the `render-town` workflow. It takes `job_id`, `composition`,
@@ -51,7 +70,7 @@ frames out of order and in parallel, so reading the previous frame, `Date.now()`
 `Math.random()` or any mutable state gives you a video that flickers or differs
 between runs. Use `useCurrentFrame()` and `src/town/rng.ts`.
 
-Keep the material count and the mesh count low. Software rasterisation is
-CPU-bound: `MeshLambertMaterial` and one canvas texture per building is far
-cheaper than `MeshStandardMaterial` and hundreds of window meshes. Shadow maps
-are off on purpose; contact shadows are a single alpha-blended plane.
+Software rasterisation is CPU-bound, so the budget is pixels and passes, not
+triangles: one shared box/cylinder/icosahedron geometry, canvas textures instead
+of window meshes, one shadow map at 2048, N8AO at half resolution, FXAA instead
+of MSAA. Measure with a short render (`--frames=100-111`) before adding a pass.
