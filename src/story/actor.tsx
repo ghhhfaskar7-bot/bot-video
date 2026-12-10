@@ -50,6 +50,7 @@ const POSES: Record<Pose, PoseSpec> = {
   'hand-on-door': {armX: [-1.5, 0.05], armZ: [0.06, -0.06], elbow: [0.55, 0.05], legX: [0.08, -0.06], lean: 0.1, headPitch: 0.08},
   sit: {armX: [-0.5, -0.5], armZ: [0.1, -0.1], elbow: [0.9, 0.9], legX: [-1.4, -1.4], lean: 0.05, headPitch: 0},
   walk: {armX: [0, 0], armZ: [0.06, -0.06], elbow: [0.2, 0.2], legX: [0, 0], lean: 0.02, headPitch: 0},
+  guard: {armX: [-0.32, -0.28], armZ: [0.3, -0.3], elbow: [1.15, 1.05], legX: [-0.08, 0.06], lean: -0.05, headPitch: -0.03},
   'turn-away': {armX: [0.08, -0.05], armZ: [0.1, -0.1], elbow: [0.2, 0.15], legX: [0.06, -0.06], lean: -0.03, headPitch: 0},
 };
 
@@ -189,6 +190,14 @@ export const Actor: React.FC<{spec: ActorSpec; time: number}> = ({spec, time}) =
           <mesh
             geometry={box(HEAD + 0.02, spec.hair === 'buzz' ? 0.06 : 0.12, HEAD + 0.02)}
             position={[0, HEAD / 2 - (spec.hair === 'buzz' ? 0 : 0.02), 0]}
+            material={materials.hair}
+            castShadow
+          />
+        )}
+        {spec.hair !== 'bald' && spec.hair !== 'buzz' && (
+          <mesh
+            geometry={box(HEAD + 0.02, HEAD * 0.92, 0.06)}
+            position={[0, HEAD * 0.12, -HEAD / 2 - 0.01]}
             material={materials.hair}
             castShadow
           />

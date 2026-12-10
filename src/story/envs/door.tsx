@@ -41,10 +41,12 @@ export const Door: React.FC<{
         <group position={[-hingeX, 0, 0]}>
           <mesh geometry={box(width, height, 0.08)} position={[0, height / 2, 0]} material={[mat(wood, {roughness: 0.92}), mat(wood, {roughness: 0.92}), mat(wood), mat(wood), new THREE.MeshStandardMaterial({map: tex, roughness: 0.9, envMapIntensity: 0.35}), new THREE.MeshStandardMaterial({map: dark, roughness: 0.9, envMapIntensity: 0.3})]} castShadow receiveShadow />
           {/* raised panels on both faces */}
-          {[0.08, -0.08].map((z, i) => (
+          {[0.055, -0.055].map((z, i) => (
             <React.Fragment key={i}>
-              <mesh geometry={box(width * 0.62, height * 0.3, 0.02)} position={[0, height * 0.68, z]} material={mat(shade(wood, i ? 0.03 : 0.06), {roughness: 0.85})} castShadow />
-              <mesh geometry={box(width * 0.62, height * 0.3, 0.02)} position={[0, height * 0.3, z]} material={mat(shade(wood, i ? 0.03 : 0.06), {roughness: 0.85})} castShadow />
+              <mesh geometry={box(width * 0.6, height * 0.28, 0.015)} position={[0, height * 0.69, z]} material={mat(shade(wood, -0.1), {roughness: 0.92})} castShadow />
+              <mesh geometry={box(width * 0.6, height * 0.28, 0.015)} position={[0, height * 0.3, z]} material={mat(shade(wood, -0.1), {roughness: 0.92})} castShadow />
+              <mesh geometry={box(width * 0.66, height * 0.32, 0.008)} position={[0, height * 0.69, z * 1.02]} material={mat(shade(wood, 0.05), {roughness: 0.8})} />
+              <mesh geometry={box(width * 0.66, height * 0.32, 0.008)} position={[0, height * 0.3, z * 1.02]} material={mat(shade(wood, 0.05), {roughness: 0.8})} />
             </React.Fragment>
           ))}
           {/* handle */}

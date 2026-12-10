@@ -226,7 +226,7 @@ export const Street: React.FC<{state?: Record<string, number | string | boolean>
                 penumbra={0.55}
                 decay={2}
                 position={[0, -0.1, 0]}
-                target-position={[0, 0, 2.6]}
+                target-position={[0.1, -4.2, -2.8]}
                 castShadow
                 shadow-mapSize-width={1024}
                 shadow-mapSize-height={1024}

@@ -25,7 +25,7 @@ export type Expression =
   | 'smirk'
   | 'blank';
 
-export type Pose = 'stand' | 'reach' | 'fear' | 'hand-on-door' | 'sit' | 'walk' | 'turn-away';
+export type Pose = 'stand' | 'reach' | 'fear' | 'guard' | 'hand-on-door' | 'sit' | 'walk' | 'turn-away';
 
 export type Palette = {
   skin: string;

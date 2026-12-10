@@ -36,10 +36,10 @@
       "caption": {"chunk": 3, "y": 0.72},
       "shots": [
         {
-          "fov": 40,
-          "from": [0.75, 1.6, 1.9],
-          "to": [0.4, 1.52, 0.55],
-          "look": [0.0, 1.15, -2.35],
+          "fov": 46,
+          "from": [1.15, 1.82, 2.15],
+          "to": [0.85, 1.64, 1.5],
+          "look": [0.0, 1.2, -2.35],
           "focus": 3.6,
           "shake": 0.004,
           "ease": "inout"
@@ -97,11 +97,11 @@
       "caption": {"chunk": 3, "y": 0.72},
       "shots": [
         {
-          "fov": 38,
-          "from": [1.75, 1.58, -0.75],
-          "to": [1.35, 1.5, -1.35],
-          "look": [-0.1, 1.35, -1.95],
-          "focus": 1.9,
+          "fov": 40,
+          "from": [1.55, 1.62, 0.85],
+          "to": [1.2, 1.52, 0.15],
+          "look": [-0.05, 1.42, -1.75],
+          "focus": 2.5,
           "shake": 0.008,
           "ease": "inout"
         }
@@ -110,8 +110,8 @@
         {
           "name": "narrator",
           "palette": {
-            "skin": "#B57B4E",
-            "shirt": "#33445E",
+            "skin": "#A97C58",
+            "shirt": "#3B5375",
             "shirtAlt": "#25334A",
             "pants": "#262A31",
             "shoe": "#191A1E",
@@ -119,12 +119,12 @@
             "accent": "#7C3B2E"
           },
           "at": [-0.05, 0, -1.72],
-          "rotY": 2.5,
-          "pose": "hand-on-door",
+          "rotY": 2.2,
+          "pose": "guard",
           "expression": "scared",
           "hair": "short",
           "accessory": "hood",
-          "headYaw": -0.18
+          "headYaw": -1.15
         }
       ],
       "sfx": [{"at": 1.1, "type": "knock", "gain": 1}],
@@ -191,11 +191,11 @@
       "caption": {"chunk": 3, "y": 0.72},
       "shots": [
         {
-          "fov": 34,
-          "from": [-0.45, 1.2, -1.05],
-          "to": [-0.6, 1.12, -1.62],
-          "look": [-1.35, 1.05, -2.25],
-          "focus": 1.1,
+          "fov": 36,
+          "from": [0.8, 1.3, -1.0],
+          "to": [0.62, 1.18, -1.55],
+          "look": [0.25, 1.02, -2.25],
+          "focus": 1.0,
           "shake": 0.012,
           "ease": "inout"
         }
@@ -226,8 +226,8 @@
         {
           "name": "narrator",
           "palette": {
-            "skin": "#B57B4E",
-            "shirt": "#33445E",
+            "skin": "#A97C58",
+            "shirt": "#3B5375",
             "shirtAlt": "#25334A",
             "pants": "#262A31",
             "shoe": "#191A1E",

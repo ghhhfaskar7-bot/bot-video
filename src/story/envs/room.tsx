@@ -55,7 +55,7 @@ export const Room: React.FC<{state?: Record<string, number | string | boolean>; 
     return t;
   }, []);
   const wallTex = useMemo(() => {
-    const t = plasterTexture('#5A5147', 73);
+    const t = plasterTexture('#7C7062', 73);
     t.repeat.set(2, 1.4);
     return t;
   }, []);
@@ -79,7 +79,7 @@ export const Room: React.FC<{state?: Record<string, number | string | boolean>; 
       {/* ceiling */}
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, H, 0]} receiveShadow>
         <planeGeometry args={[W * 2, D * 2]} />
-        <meshStandardMaterial map={wallTex} color="#4A4238" roughness={0.95} />
+        <meshStandardMaterial map={wallTex} color="#6C6256" roughness={0.95} />
       </mesh>
 
       {/* back wall, with a hole for the door */}
@@ -89,30 +89,31 @@ export const Room: React.FC<{state?: Record<string, number | string | boolean>; 
           {x: W / 2 + 0.68, w: W - 1.36, h: H},
         ].map((p, i) => (
           <mesh key={i} geometry={box(p.w, p.h, 0.18)} position={[p.x, p.h / 2, 0]} receiveShadow>
-            <meshStandardMaterial map={wallTex} roughness={0.95} color="#8A7F72" />
+            <meshStandardMaterial map={wallTex} roughness={0.95} color="#C6BAA8" />
           </mesh>
         ))}
         <mesh geometry={box(1.36, H - 2.34, 0.18)} position={[0, 2.34 + (H - 2.34) / 2, 0]} receiveShadow>
-          <meshStandardMaterial map={wallTex} roughness={0.95} color="#8A7F72" />
+          <meshStandardMaterial map={wallTex} roughness={0.95} color="#C6BAA8" />
         </mesh>
       </group>
 
       {/* side walls */}
       <mesh geometry={box(0.16, H, D * 2)} position={[-W, H / 2, 0]} receiveShadow>
-        <meshStandardMaterial map={wallTex} roughness={0.95} color="#7E7367" />
+        <meshStandardMaterial map={wallTex} roughness={0.95} color="#B6AA98" />
       </mesh>
       <mesh geometry={box(0.16, H, D * 2)} position={[W, H / 2, 0]} receiveShadow>
-        <meshStandardMaterial map={wallTex} roughness={0.95} color="#7E7367" />
+        <meshStandardMaterial map={wallTex} roughness={0.95} color="#B6AA98" />
       </mesh>
       {/* front wall, behind camera */}
       <mesh geometry={box(W * 2, H, 0.16)} position={[0, H / 2, D]} receiveShadow>
-        <meshStandardMaterial map={wallTex} roughness={0.95} color="#6E6459" />
+        <meshStandardMaterial map={wallTex} roughness={0.95} color="#A89C8A" />
       </mesh>
 
       {/* the door, inside face */}
       <group position={[0, 0.02, -D + 0.1]}>
         <Door open={doorOpen} hinge={-1} wood="#4A2F1C" underLight={underLight} underShadow={underShadow} />
       </group>
+      <pointLight position={[0, 0.12, -2.0]} color="#FFD9A0" intensity={2.4 * underLight} distance={3.4} decay={2} />
       {/* skirting */}
       <mesh geometry={box(W * 2, 0.14, 0.05)} position={[0, 0.07, -D + 0.1]} material={mat('#3B322A', {roughness: 0.95})} receiveShadow />
       {/* chain lock and bolt by the door */}
@@ -132,8 +133,8 @@ export const Room: React.FC<{state?: Record<string, number | string | boolean>; 
         {bulb > 0.01 && (
           <pointLight
             color="#FFC182"
-            intensity={9 * bulb * flicker}
-            distance={11}
+            intensity={22 * bulb * flicker}
+            distance={13}
             decay={2}
             position={[0, H - 0.7, 0]}
             castShadow={false}
