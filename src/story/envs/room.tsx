@@ -28,12 +28,16 @@ const Clock: React.FC<{minutes: number}> = ({minutes}) => {
         <circleGeometry args={[0.4, 32]} />
         <meshStandardMaterial map={face} roughness={0.6} />
       </mesh>
-      <mesh position={[0, 0, 0.07]} rotation={[0, 0, -minuteAngle]} material={mat('#1A1410', {roughness: 0.5})}>
-        <boxGeometry args={[0.03, 0.32, 0.012]} />
-      </mesh>
-      <mesh position={[0, 0, 0.078]} rotation={[0, 0, -hourAngle]} material={mat('#1A1410', {roughness: 0.5})}>
-        <boxGeometry args={[0.045, 0.22, 0.012]} />
-      </mesh>
+      <group rotation={[0, 0, -minuteAngle]}>
+        <mesh position={[0, 0.15, 0.07]} material={mat('#1A1410', {roughness: 0.5})}>
+          <boxGeometry args={[0.028, 0.3, 0.012]} />
+        </mesh>
+      </group>
+      <group rotation={[0, 0, -hourAngle]}>
+        <mesh position={[0, 0.09, 0.078]} material={mat('#1A1410', {roughness: 0.5})}>
+          <boxGeometry args={[0.042, 0.2, 0.012]} />
+        </mesh>
+      </group>
       <mesh position={[0, 0, 0.08]} material={mat('#8A2B22', {roughness: 0.4})}>
         <cylinderGeometry args={[0.03, 0.03, 0.02, 12]} />
       </mesh>
@@ -115,7 +119,8 @@ export const Room: React.FC<{state?: Record<string, number | string | boolean>; 
       </group>
       <pointLight position={[0, 0.12, -2.0]} color="#FFD9A0" intensity={2.4 * underLight} distance={3.4} decay={2} />
       {/* skirting */}
-      <mesh geometry={box(W * 2, 0.14, 0.05)} position={[0, 0.07, -D + 0.1]} material={mat('#3B322A', {roughness: 0.95})} receiveShadow />
+      <mesh geometry={box(1.5, 0.1, 0.04)} position={[0, 0.05, -D + 0.2]} material={mat('#3B322A', {roughness: 0.95})} receiveShadow />
+      <mesh geometry={box(W * 2, 0.14, 0.05)} position={[0, 0.07, -D + 0.04]} material={mat('#3B322A', {roughness: 0.95})} receiveShadow />
       {/* chain lock and bolt by the door */}
       <mesh geometry={box(0.05, 0.28, 0.04)} position={[0.42, 1.35, -D + 0.14]} material={mat('#8E8A84', {metalness: 0.8, roughness: 0.35})} />
       <mesh geometry={box(0.12, 0.06, 0.05)} position={[0.42, 1.55, -D + 0.14]} material={mat('#8E8A84', {metalness: 0.8, roughness: 0.35})} />
