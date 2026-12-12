@@ -1,0 +1,395 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "look": {
+    "grain": 0.05,
+    "vignette": 0.22
+  },
+  "scenes": [
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 200,
+          "w": 436,
+          "h": 650,
+          "shadow": {
+            "color": "rgba(0,0,0,0.5)",
+            "x": 0,
+            "y": 20,
+            "blur": 40
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "fill": "#0B0B0F",
+          "radius": 36
+        },
+        {
+          "type": "rect",
+          "x": 580,
+          "y": 200,
+          "w": 436,
+          "h": 650,
+          "shadow": {
+            "color": "rgba(0,0,0,0.5)",
+            "x": 0,
+            "y": 20,
+            "blur": 40
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "fill": "#CFFF04",
+          "radius": 36
+        },
+        {
+          "type": "text",
+          "x": 282,
+          "y": 450,
+          "w": 380,
+          "anchor": "center",
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "text": "هل الموديل بيفكر فعلاً؟",
+          "size": 52,
+          "weight": 800,
+          "color": "#FFFFFF",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.3
+        }
+      ],
+      "background": "#12284B",
+      "style": "bento",
+      "narration": "هل الموديل بيفكر فعلاً؟",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 5,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 300,
+          "w": 952,
+          "h": 400,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "fill": "#12284B",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 450,
+          "w": 850,
+          "anchor": "center",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.15
+          },
+          "text": "بيخمن الكلمة اللي بعدها",
+          "size": 64,
+          "weight": 800,
+          "color": "#CFFF04",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 850,
+          "w": 840,
+          "h": 120,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.24
+          },
+          "fill": "#FF2E88",
+          "radius": 28
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 910,
+          "w": 750,
+          "anchor": "center",
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0.3
+          },
+          "text": "توقع ذكي لكل حرف",
+          "size": 40,
+          "weight": 700,
+          "color": "#FFFFFF",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        }
+      ],
+      "background": "#0B0B0F",
+      "style": "bento",
+      "narration": "بيخمن الكلمة اللي بعدها",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 6,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 250,
+          "w": 952,
+          "h": 300,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "fill": "#0B0B0F",
+          "radius": 32
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 600,
+          "w": 952,
+          "h": 300,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "fill": "#CFFF04",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 375,
+          "w": 850,
+          "anchor": "center",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "text": "اتدرب على مليارات الجمل",
+          "size": 56,
+          "weight": 800,
+          "color": "#FFFFFF",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 725,
+          "w": 850,
+          "anchor": "center",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "text": "قاعدة بيانات ضخمة جداً",
+          "size": 44,
+          "weight": 700,
+          "color": "#12284B",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        }
+      ],
+      "background": "#12284B",
+      "style": "bento",
+      "narration": "اتدرب على مليارات الجمل",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 6,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 200,
+          "w": 450,
+          "h": 700,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "fill": "#FF2E88",
+          "radius": 36
+        },
+        {
+          "type": "rect",
+          "x": 566,
+          "y": 200,
+          "w": 450,
+          "h": 700,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "fill": "#12284B",
+          "radius": 36
+        },
+        {
+          "type": "text",
+          "x": 289,
+          "y": 525,
+          "w": 380,
+          "anchor": "center",
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "text": "بيغلط بثقة",
+          "size": 48,
+          "weight": 800,
+          "color": "#FFFFFF",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        },
+        {
+          "type": "text",
+          "x": 791,
+          "y": 525,
+          "w": 380,
+          "anchor": "center",
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "delay": 0.28
+          },
+          "text": "يخترع حاجات",
+          "size": 48,
+          "weight": 800,
+          "color": "#CFFF04",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        }
+      ],
+      "background": "#0B0B0F",
+      "style": "bento",
+      "narration": "بيغلط ويخترع بثقة كاملة",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 5,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 350,
+          "w": 952,
+          "h": 500,
+          "shadow": {
+            "color": "rgba(0,0,0,0.4)",
+            "x": 0,
+            "y": 20,
+            "blur": 40
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "fill": "#CFFF04",
+          "radius": 40
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 520,
+          "w": 850,
+          "anchor": "center",
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "text": "اسأل بوضوح وخد بالك",
+          "size": 60,
+          "weight": 900,
+          "color": "#12284B",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 640,
+          "w": 800,
+          "anchor": "center",
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "text": "خانات بينتو تفكك التفكير",
+          "size": 38,
+          "weight": 700,
+          "color": "#12284B",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2
+        }
+      ],
+      "background": "#12284B",
+      "style": "bento",
+      "narration": "اسأل بوضوح وخد بالك",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    }
+  ]
+}
