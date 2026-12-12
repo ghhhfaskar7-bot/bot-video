@@ -110,12 +110,16 @@ export type FreeformLayer = {
   keys?: FreeformKey[];
 };
 
+/** حركة كاميرا على المشهد كله: زوم/بان/لف خفيف من from لـ to */
+export type FreeformCameraPose = {scale?: number; x?: number; y?: number; rotate?: number};
+
 export type FreeformScene = {
   duration: number;
   narration?: string;
   background?: FreeformFill;
   enter?: {type?: string; dur?: number};
   exit?: {type?: string; dur?: number};
+  camera?: {from?: FreeformCameraPose; to?: FreeformCameraPose; ease?: string};
   layers?: FreeformLayer[];
 };
 
@@ -741,6 +745,27 @@ const sceneMotion = (scene: FreeformScene, local: number, frames: number, fps: n
   return {opacity, dy, scale};
 };
 
+/** حركة الكاميرا: من from لـ to على طول المشهد */
+const cameraTransform = (scene: FreeformScene, local: number, frames: number) => {
+  const cam = scene.camera;
+  if (!cam) return '';
+  const p = easeFn(String(cam.ease || 'inout'))(clamp01(frames <= 1 ? 0 : local / (frames - 1)));
+  const from = cam.from || {};
+  const to = cam.to || {};
+  const pick = (key: 'scale' | 'x' | 'y' | 'rotate', fallback: number) => {
+    const a = Number(from[key]);
+    const b = Number(to[key]);
+    const start = Number.isFinite(a) ? a : fallback;
+    const end = Number.isFinite(b) ? b : start;
+    return lerp(start, end, p);
+  };
+  const scale = pick('scale', 1);
+  const x = pick('x', 0);
+  const y = pick('y', 0);
+  const rotate = pick('rotate', 0);
+  return `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale.toFixed(4)}) rotate(${rotate.toFixed(3)}deg)`;
+};
+
 /* ---------------------------------------------------------------- video */
 
 export const FreeformVideo: React.FC<FreeformProps> = (props) => {
@@ -761,7 +786,7 @@ export const FreeformVideo: React.FC<FreeformProps> = (props) => {
       <AbsoluteFill
         style={{
           opacity: motion.opacity,
-          transform: `translateY(${motion.dy.toFixed(2)}px) scale(${motion.scale.toFixed(4)})`,
+          transform: `${cameraTransform(scene, at.local, at.frames)} translateY(${motion.dy.toFixed(2)}px) scale(${motion.scale.toFixed(4)})`.trim(),
           transformOrigin: '50% 50%',
         }}
       >
