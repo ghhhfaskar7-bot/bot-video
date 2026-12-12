@@ -1,0 +1,582 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "look": {
+    "grain": 0.05,
+    "vignette": 0.22
+  },
+  "scenes": [
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 540,
+          "y": 960,
+          "w": 800,
+          "h": 400,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0.9,
+          "rotate": -5,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 4,
+            "y": 4,
+            "blur": 8
+          },
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.2
+          },
+          "fill": "#2E1F5E",
+          "radius": 20,
+          "border": {
+            "color": "#00000000",
+            "width": 1
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 960,
+          "w": 720,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 2,
+            "y": 2,
+            "blur": 4
+          },
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.2
+          },
+          "text": "إزاي بيعرف اللي جواك؟",
+          "size": 80,
+          "weight": 800,
+          "color": "#FFF6E5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "#00000000",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        }
+      ],
+      "background": {
+        "type": "linear",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "#2E1F5E"
+          ],
+          [
+            1,
+            "#5EB1FF"
+          ]
+        ]
+      },
+      "narration": "إزاي AI بيعرف جواك؟",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 150,
+          "y": 960,
+          "w": 20,
+          "h": 600,
+          "anchor": "left",
+          "anchorY": "middle",
+          "opacity": 0.7,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 2,
+            "y": 2,
+            "blur": 4
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.3
+          },
+          "fill": "#8B6CFF",
+          "radius": 5,
+          "border": {
+            "color": "#00000000",
+            "width": 1
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 960,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 2,
+            "y": 2,
+            "blur": 4
+          },
+          "in": {
+            "type": "left",
+            "dur": 0.5,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.3
+          },
+          "text": "مليارات كلمات اتدرب عليها",
+          "size": 70,
+          "weight": 800,
+          "color": "#FFF6E5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.2,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "#00000000",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        }
+      ],
+      "background": "#2E1F5E",
+      "narration": "مليارات كلمات AI اتدرب عليها",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "ellipse",
+          "x": 540,
+          "y": 800,
+          "w": 600,
+          "h": 300,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0.6,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 2,
+          "shadow": {
+            "color": "#00000080",
+            "x": 0,
+            "y": 0,
+            "blur": 6
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.3
+          },
+          "fill": {
+            "type": "radial",
+            "angle": 135,
+            "stops": [
+              [
+                0,
+                "rgba(255,255,255,0.25)"
+              ],
+              [
+                1,
+                "rgba(255,255,255,0)"
+              ]
+            ]
+          },
+          "radius": 0,
+          "border": {
+            "color": "#00000000",
+            "width": 1
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1080,
+          "w": 880,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 2,
+            "y": 2,
+            "blur": 4
+          },
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.3
+          },
+          "text": "بيفتت كلامك حتت صغيرة",
+          "size": 72,
+          "weight": 800,
+          "color": "#FFF6E5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "#00000000",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        }
+      ],
+      "background": {
+        "type": "linear",
+        "angle": 45,
+        "stops": [
+          [
+            0,
+            "#8B6CFF"
+          ],
+          [
+            1,
+            "#2E1F5E"
+          ]
+        ]
+      },
+      "narration": "AI بيفتت كلامك حتت صغيرة",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "group",
+          "x": 540,
+          "y": 960,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000000",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "pop",
+            "dur": 0.5,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.3
+          },
+          "layers": [
+            {
+              "type": "rect",
+              "x": -200,
+              "y": -150,
+              "w": 300,
+              "h": 200,
+              "anchor": "center",
+              "anchorY": "middle",
+              "opacity": 0.8,
+              "rotate": -12,
+              "scale": 1,
+              "blur": 0,
+              "shadow": {
+                "color": "#00000080",
+                "x": 2,
+                "y": 2,
+                "blur": 4
+              },
+              "fill": "#FFF6E5",
+              "radius": 12,
+              "border": {
+                "color": "#00000000",
+                "width": 1
+              }
+            },
+            {
+              "type": "rect",
+              "x": 180,
+              "y": -120,
+              "w": 250,
+              "h": 180,
+              "anchor": "center",
+              "anchorY": "middle",
+              "opacity": 0.7,
+              "rotate": 8,
+              "scale": 1,
+              "blur": 0,
+              "shadow": {
+                "color": "#00000080",
+                "x": 2,
+                "y": 2,
+                "blur": 4
+              },
+              "fill": "#FFF6E5",
+              "radius": 12,
+              "border": {
+                "color": "#00000000",
+                "width": 1
+              }
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 200,
+              "w": 320,
+              "h": 220,
+              "anchor": "center",
+              "anchorY": "middle",
+              "opacity": 0.6,
+              "rotate": -4,
+              "scale": 1,
+              "blur": 0,
+              "shadow": {
+                "color": "#00000080",
+                "x": 2,
+                "y": 2,
+                "blur": 4
+              },
+              "fill": "#FFF6E5",
+              "radius": 12,
+              "border": {
+                "color": "#00000000",
+                "width": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1400,
+          "w": 880,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 2,
+            "y": 2,
+            "blur": 4
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.3
+          },
+          "text": "وبيلقط النمط ويكمل لوحده",
+          "size": 68,
+          "weight": 800,
+          "color": "#2E1F5E",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "#FFF6E5",
+            "radius": 12,
+            "padX": 16,
+            "padY": 10
+          }
+        }
+      ],
+      "background": "#5EB1FF",
+      "narration": "AI بيلقط النمط ويكمل لوحده",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 3,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 540,
+          "y": 1600,
+          "w": 720,
+          "h": 180,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0.9,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 4,
+            "y": 4,
+            "blur": 8
+          },
+          "in": {
+            "type": "zoom",
+            "dur": 0.5,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.2
+          },
+          "fill": {
+            "type": "linear",
+            "angle": 90,
+            "stops": [
+              [
+                0,
+                "#8B6CFF"
+              ],
+              [
+                1,
+                "#5EB1FF"
+              ]
+            ]
+          },
+          "radius": 30,
+          "border": {
+            "color": "#00000000",
+            "width": 1
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1600,
+          "w": 660,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "shadow": {
+            "color": "#00000080",
+            "x": 2,
+            "y": 2,
+            "blur": 4
+          },
+          "in": {
+            "type": "pop",
+            "dur": 0.4,
+            "ease": "out"
+          },
+          "out": {
+            "type": "fade",
+            "dur": 0.4,
+            "at": 0.2
+          },
+          "text": "تابعني هتفهمه خطوة خطوة",
+          "size": 64,
+          "weight": 800,
+          "color": "#FFFFFF",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1.1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "#00000000",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        }
+      ],
+      "background": "#FFF6E5",
+      "narration": "تابعني هتفهمه خطوة خطوة",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    }
+  ]
+}
