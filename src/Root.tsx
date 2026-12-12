@@ -10,6 +10,8 @@ import {normalizeProps} from './normalize';
 import {buildTimeline, overlapFor} from './timeline';
 import {defaultProps} from './defaults';
 import type {VideoProps} from './types';
+import {FreeformComposition} from './freeform/Freeform';
+import {Freeform3DComposition} from './freeform/Freeform3D';
 
 const kineticMeta = ({props}: {props: KineticProps}) => {
   const fps = props.fps ?? 60;
@@ -29,6 +31,10 @@ const kineticMeta = ({props}: {props: KineticProps}) => {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* freeform-engine:begin */}
+      <FreeformComposition />
+      <Freeform3DComposition />
+      {/* freeform-engine:end */}
     <Composition
       id="BotVideo"
       component={BotVideo}
