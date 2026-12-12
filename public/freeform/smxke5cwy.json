@@ -1,0 +1,1217 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "look": {
+    "grain": 0.05,
+    "vignette": 0.22
+  },
+  "scenes": [
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 1792,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "pulse",
+            "dur": 2,
+            "amp": 4
+          },
+          "fill": "rgba(245,241,232,0.03)",
+          "radius": 32
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 120,
+          "w": 840,
+          "h": 1680,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 3,
+            "amp": 3
+          },
+          "fill": "rgba(0,0,0,0)",
+          "radius": 24,
+          "border": {
+            "color": "#E23B2E",
+            "width": 2
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 560,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "pop",
+            "dur": 0.4,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "AI",
+          "size": 150,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "ltr",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 720,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "pop",
+            "dur": 0.4,
+            "delay": 0.4,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "بيشتغل",
+          "size": 150,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 880,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "pop",
+            "dur": 0.4,
+            "delay": 0.8,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "إزاي؟",
+          "size": 150,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "anchor": "left",
+          "anchorY": "top",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 1.2,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 6
+          },
+          "d": "M 540 1000 L 540 1320 M 470 1240 L 540 1320 L 610 1240",
+          "stroke": "#E23B2E",
+          "strokeWidth": 10,
+          "fill": "rgba(0,0,0,0)",
+          "draw": {
+            "dur": 1,
+            "delay": 1.2
+          }
+        }
+      ],
+      "background": "#111111",
+      "style": "kinetic",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "scale": 1.08,
+          "x": -16,
+          "y": 10
+        },
+        "ease": "inout"
+      }
+    },
+    {
+      "duration": 5,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 1792,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "pulse",
+            "dur": 2,
+            "amp": 4
+          },
+          "fill": "rgba(245,241,232,0.03)",
+          "radius": 32
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 120,
+          "w": 840,
+          "h": 1680,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 3,
+            "amp": 3
+          },
+          "fill": "rgba(0,0,0,0)",
+          "radius": 24,
+          "border": {
+            "color": "#E23B2E",
+            "width": 2
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 560,
+          "w": 960,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "دماغ إلكترونية",
+          "size": 140,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 720,
+          "w": 960,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.4,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "تفكر",
+          "size": 140,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 880,
+          "w": 960,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1.2,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.8,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "سرعة",
+          "size": 140,
+          "weight": 700,
+          "color": "#E23B2E",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "anchor": "left",
+          "anchorY": "top",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 1.2,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 6
+          },
+          "d": "M 540 1000 m -190 0 a 190 190 0 1 1 380 0 a 190 190 0 1 1 -380 0",
+          "stroke": "#E23B2E",
+          "strokeWidth": 12,
+          "fill": "rgba(0,0,0,0)",
+          "draw": {
+            "dur": 1.2,
+            "delay": 1.2
+          }
+        }
+      ],
+      "background": "#111111",
+      "style": "kinetic",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "scale": 1.08,
+          "x": -12,
+          "y": 14
+        },
+        "ease": "inout"
+      }
+    },
+    {
+      "duration": 7,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 1792,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "pulse",
+            "dur": 2,
+            "amp": 4
+          },
+          "fill": "rgba(245,241,232,0.03)",
+          "radius": 32
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 120,
+          "w": 840,
+          "h": 1680,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 3,
+            "amp": 3
+          },
+          "fill": "rgba(0,0,0,0)",
+          "radius": 24,
+          "border": {
+            "color": "#E23B2E",
+            "width": 2
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 500,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "left",
+            "dur": 0.4,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "بيجمع",
+          "size": 130,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 640,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "left",
+            "dur": 0.4,
+            "delay": 0.4,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "بيانات،",
+          "size": 130,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 780,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "left",
+            "dur": 0.4,
+            "delay": 0.8,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "يبني",
+          "size": 130,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 920,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1.2,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "left",
+            "dur": 0.4,
+            "delay": 1.2,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "نموذج",
+          "size": 130,
+          "weight": 700,
+          "color": "#E23B2E",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "anchor": "left",
+          "anchorY": "top",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 1.6,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 6
+          },
+          "d": "M 200 1400 L 420 1240 L 620 1300 L 880 1020",
+          "stroke": "#E23B2E",
+          "strokeWidth": 10,
+          "fill": "rgba(0,0,0,0)",
+          "draw": {
+            "dur": 1.4,
+            "delay": 1.6
+          }
+        }
+      ],
+      "background": "#111111",
+      "style": "kinetic",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "scale": 1.08,
+          "x": -8,
+          "y": 20
+        },
+        "ease": "inout"
+      }
+    },
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 1792,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "pulse",
+            "dur": 2,
+            "amp": 4
+          },
+          "fill": "rgba(245,241,232,0.03)",
+          "radius": 32
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 120,
+          "w": 840,
+          "h": 1680,
+          "opacity": 1,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 3,
+            "amp": 3
+          },
+          "fill": "rgba(0,0,0,0)",
+          "radius": 24,
+          "border": {
+            "color": "#E23B2E",
+            "width": 2
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 560,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "المستقبل",
+          "size": 130,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 700,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1.2,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.4,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "بذكاء",
+          "size": 130,
+          "weight": 700,
+          "color": "#E23B2E",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 840,
+          "w": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.8,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "text": "أكتر",
+          "size": 130,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl",
+          "lineHeight": 1,
+          "letter": 0,
+          "maxLines": 1,
+          "box": {
+            "fill": "rgba(0,0,0,0)",
+            "radius": 0,
+            "padX": 0,
+            "padY": 0
+          }
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "anchor": "left",
+          "anchorY": "top",
+          "opacity": 0,
+          "rotate": 0,
+          "scale": 1,
+          "blur": 0,
+          "tilt": {
+            "rx": 0,
+            "ry": 0,
+            "persp": 300
+          },
+          "shadow": {
+            "color": "rgba(0,0,0,0)",
+            "x": 0,
+            "y": 0,
+            "blur": 0
+          },
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 1.2,
+            "ease": "out"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 6
+          },
+          "d": "M 380 1080 L 500 1200 L 700 960",
+          "stroke": "#E23B2E",
+          "strokeWidth": 12,
+          "fill": "rgba(0,0,0,0)",
+          "draw": {
+            "dur": 1,
+            "delay": 1.2
+          }
+        }
+      ],
+      "background": "#111111",
+      "style": "kinetic",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "scale": 1.08,
+          "x": -20,
+          "y": 5
+        },
+        "ease": "inout"
+      }
+    }
+  ]
+}
