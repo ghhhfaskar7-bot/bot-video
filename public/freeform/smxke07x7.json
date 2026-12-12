@@ -1,0 +1,1000 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "look": {
+    "grain": 0.05,
+    "vignette": 0.22
+  },
+  "scenes": [
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 6
+          },
+          "fill": "#111111",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 120,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.1
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "عايز أكل",
+          "size": 40,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 180,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.5,
+            "amp": 2
+          },
+          "text": "لحد باب بيتك؟",
+          "size": 34,
+          "weight": 400,
+          "color": "#E23B2E",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "d": "M 150 400 L 250 500 L 400 300",
+          "stroke": "#FFD700",
+          "strokeWidth": 8,
+          "draw": {
+            "dur": 1,
+            "delay": 0.3
+          }
+        },
+        {
+          "type": "rect",
+          "x": 556,
+          "y": 64,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.5,
+            "amp": 4
+          },
+          "fill": "#E23B2E",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 588,
+          "y": 120,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "أسرع توصيل",
+          "size": 40,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3.2,
+            "amp": 5
+          },
+          "fill": "#FFD700",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.6,
+            "amp": 2
+          },
+          "text": "أكل سخن",
+          "size": 40,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 556,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.24
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "fill": "#111111",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 588,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.4
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "جودة عالية",
+          "size": 40,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 1248,
+          "w": 952,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.32
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "fill": "#E23B2E",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 1304,
+          "w": 888,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.5
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 3
+          },
+          "text": "خدمة ممتازة طول اليوم",
+          "size": 44,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.6
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "d": "M 200 1600 C 400 1500 600 1700 800 1600",
+          "stroke": "#FFD700",
+          "strokeWidth": 10,
+          "draw": {
+            "dur": 1.2,
+            "delay": 0.6
+          }
+        }
+      ],
+      "background": "#F5F1E8",
+      "style": "bento",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "scale": 1.08,
+          "x": -16,
+          "y": 10
+        },
+        "ease": "inout"
+      }
+    },
+    {
+      "duration": 5,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3.2,
+            "amp": 5
+          },
+          "fill": "#F5F1E8",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 120,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.1
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "مطاعم كتير",
+          "size": 40,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 556,
+          "y": 64,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.08
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.6,
+            "amp": 4
+          },
+          "fill": "#E23B2E",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 588,
+          "y": 120,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "مشاوي وسريع",
+          "size": 40,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 5
+          },
+          "fill": "#FFD700",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.5,
+            "amp": 2
+          },
+          "text": "حلويات لذيذة",
+          "size": 40,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 556,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.24
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "fill": "#F5F1E8",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 588,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.4
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "مشروبات باردة",
+          "size": 40,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 1248,
+          "w": 952,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.32
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "fill": "#111111",
+          "radius": 32,
+          "border": {
+            "color": "#FFD700",
+            "width": 4
+          }
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 1304,
+          "w": 888,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.5
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 3
+          },
+          "text": "كل اللي نفسك فيه تلاقيه هنا",
+          "size": 44,
+          "weight": 700,
+          "color": "#FFD700",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.6
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "d": "M 380 1580 L 500 1700 L 700 1460",
+          "stroke": "#E23B2E",
+          "strokeWidth": 12,
+          "draw": {
+            "dur": 1,
+            "delay": 0.6
+          }
+        }
+      ],
+      "background": "#111111",
+      "style": "bento",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1.05,
+          "x": 10,
+          "y": -10
+        },
+        "to": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "ease": "inout"
+      }
+    },
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0
+          },
+          "loop": {
+            "type": "pulse",
+            "dur": 2,
+            "amp": 3
+          },
+          "fill": "#E23B2E",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 120,
+          "w": 888,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.1
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "أسرع وقت توصيل في مصر",
+          "size": 48,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 3
+          },
+          "d": "M 540 350 m -120 0 a 120 120 0 1 1 240 0 a 120 120 0 1 1 -240 0",
+          "stroke": "#FFD700",
+          "strokeWidth": 10,
+          "draw": {
+            "dur": 1.2,
+            "delay": 0.2
+          }
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 5
+          },
+          "fill": "#111111",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.5,
+            "amp": 2
+          },
+          "text": "في ٣٠ دقيقة",
+          "size": 40,
+          "weight": 700,
+          "color": "#FFD700",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 556,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.24
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "fill": "#FFD700",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 588,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.4
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.6,
+            "amp": 2
+          },
+          "text": "أو الأكل ببلاش",
+          "size": 40,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 1248,
+          "w": 952,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.32
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "fill": "#111111",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 1304,
+          "w": 888,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.5
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "دقة في المواعيد دايماً",
+          "size": 44,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        }
+      ],
+      "background": "#F5F1E8",
+      "style": "bento",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1,
+          "x": -10,
+          "y": -10
+        },
+        "to": {
+          "scale": 1.08,
+          "x": 10,
+          "y": 10
+        },
+        "ease": "inout"
+      }
+    },
+    {
+      "duration": 5,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 6
+          },
+          "fill": "#FFD700",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 150,
+          "w": 888,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.1
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.5,
+            "amp": 2
+          },
+          "text": "نزل التطبيق حالا",
+          "size": 50,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.16
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3.2,
+            "amp": 5
+          },
+          "fill": "#E23B2E",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "خصم أول طلب",
+          "size": 38,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 556,
+          "y": 656,
+          "w": 460,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.24
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.6,
+            "amp": 3
+          },
+          "fill": "#F5F1E8",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 588,
+          "y": 712,
+          "w": 396,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.3
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 3
+          },
+          "text": "سهل وسريع",
+          "size": 38,
+          "weight": 700,
+          "color": "#111111",
+          "font": "kufi",
+          "align": "right",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 1248,
+          "w": 952,
+          "h": 560,
+          "in": {
+            "type": "rise",
+            "dur": 0.5,
+            "delay": 0.32
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 4
+          },
+          "fill": "#E23B2E",
+          "radius": 32
+        },
+        {
+          "type": "text",
+          "x": 96,
+          "y": 1304,
+          "w": 888,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.4
+          },
+          "loop": {
+            "type": "breathe",
+            "dur": 2.5,
+            "amp": 2
+          },
+          "text": "اطلب وجبتك المفضلة دلوقتي",
+          "size": 44,
+          "weight": 700,
+          "color": "#F5F1E8",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.5
+          },
+          "loop": {
+            "type": "float",
+            "dur": 2.8,
+            "amp": 5
+          },
+          "d": "M 480 1550 L 540 1650 L 600 1550",
+          "stroke": "#FFD700",
+          "strokeWidth": 10,
+          "draw": {
+            "dur": 1,
+            "delay": 0.5
+          }
+        }
+      ],
+      "background": "#111111",
+      "style": "bento",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      },
+      "camera": {
+        "from": {
+          "scale": 1.08,
+          "x": 0,
+          "y": 10
+        },
+        "to": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "ease": "inout"
+      }
+    }
+  ]
+}
