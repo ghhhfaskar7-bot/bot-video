@@ -58,7 +58,7 @@ export type FreeformMotion = {
 };
 
 export type FreeformLayer = {
-  type: 'text' | 'rect' | 'ellipse' | 'image' | 'group';
+  type: 'text' | 'rect' | 'ellipse' | 'image' | 'group' | 'path';
   x?: number;
   y?: number;
   w?: number;
@@ -86,7 +86,18 @@ export type FreeformLayer = {
   /* shapes */
   fill?: FreeformFill;
   radius?: number;
-  border?: {color?: string; width?: number};
+  border?: {color?: string; width?: number; dash?: boolean};
+  /* path (خط مرسوم: خرائط، دودل، أسهم) */
+  d?: string;
+  stroke?: string;
+  strokeWidth?: number;
+  dash?: boolean;
+  draw?: {dur?: number; delay?: number; ease?: string};
+  glow?: {color?: string; blur?: number};
+  /* نص بيتغير مع الوقت */
+  counter?: {from?: number; to?: number; dur?: number; delay?: number; decimals?: number; prefix?: string; suffix?: string; ease?: string};
+  /* ميل ثلاثي الأبعاد بسيط */
+  tilt?: {rx?: number; ry?: number; persp?: number};
   /* image */
   src?: string;
   fit?: 'cover' | 'contain';
@@ -437,25 +448,45 @@ const transformOriginOf = (ax?: string, ay?: string): string => {
   return `${x} ${y}`;
 };
 
-const boxStyle = (state: AnimState, layer: FreeformLayer, opacity: number): React.CSSProperties => ({
-  position: 'absolute',
-  left: state.x ?? layer.x ?? 0,
-  top: state.y ?? layer.y ?? 0,
-  opacity,
-  filter: (state.blur ?? layer.blur ?? 0) > 0.01 ? `blur(${(state.blur ?? layer.blur ?? 0).toFixed(2)}px)` : undefined,
-  transform: [
-    `translate(${anchorX(layer.anchor)}, ${anchorY(layer.anchorY)})`,
-    `translate(${state.dx.toFixed(2)}px, ${state.dy.toFixed(2)}px)`,
-    `rotate(${(state.rotate ?? layer.rotate ?? 0).toFixed(2)}deg)`,
-    `scale(${(state.scale ?? layer.scale ?? 1).toFixed(4)})`,
-  ].join(' '),
-  transformOrigin: transformOriginOf(layer.anchor, layer.anchorY),
-});
+const boxStyle = (state: AnimState, layer: FreeformLayer, opacity: number): React.CSSProperties => {
+  const tilt = layer.tilt;
+  const tiltCss = tilt && (Number(tilt.rx) || Number(tilt.ry))
+    ? `perspective(${Number(tilt.persp) || 900}px) rotateX(${Number(tilt.rx) || 0}deg) rotateY(${Number(tilt.ry) || 0}deg) `
+    : '';
+  return {
+    position: 'absolute',
+    left: state.x ?? layer.x ?? 0,
+    top: state.y ?? layer.y ?? 0,
+    opacity,
+    filter: (state.blur ?? layer.blur ?? 0) > 0.01 ? `blur(${(state.blur ?? layer.blur ?? 0).toFixed(2)}px)` : undefined,
+    transform: tiltCss + [
+      `translate(${anchorX(layer.anchor)}, ${anchorY(layer.anchorY)})`,
+      `translate(${state.dx.toFixed(2)}px, ${state.dy.toFixed(2)}px)`,
+      `rotate(${(state.rotate ?? layer.rotate ?? 0).toFixed(2)}deg)`,
+      `scale(${(state.scale ?? layer.scale ?? 1).toFixed(4)})`,
+    ].join(' '),
+    transformOrigin: transformOriginOf(layer.anchor, layer.anchorY),
+  };
+};
 
 const shadowCss = (shadow?: {color?: string; x?: number; y?: number; blur?: number}): string | undefined => {
   if (!shadow) return undefined;
   const color = shadow.color || 'rgba(0,0,0,0.45)';
   return `${Number(shadow.x) || 0}px ${Number(shadow.y) || 0}px ${Number(shadow.blur) || 0}px ${color}`;
+};
+
+/** رقم بيعد مع الوقت (عداد/إحصائية) */
+const counterText = (layer: FreeformLayer, local: number, fps: number): string => {
+  const counter = layer.counter;
+  if (!counter || !isFinite(Number(counter.to))) return '';
+  const from = Number(counter.from) || 0;
+  const to = Number(counter.to) || 0;
+  const dur = Math.max(0.1, Number(counter.dur) || 1.2) * fps;
+  const delay = Math.max(0, Number(counter.delay) || 0) * fps;
+  const progress = easeFn(counter.ease || 'out')(clamp01((local - delay) / dur));
+  const value = from + (to - from) * progress;
+  const decimals = Math.max(0, Math.min(3, Number(counter.decimals) || 0));
+  return String(counter.prefix || '') + value.toFixed(decimals) + String(counter.suffix || '');
 };
 
 const TextLayer: React.FC<{
@@ -465,8 +496,10 @@ const TextLayer: React.FC<{
   width: number;
   safe: number;
   ready: boolean;
-}> = ({layer, state, opacity, width, safe, ready}) => {
-  const text = String(layer.text ?? '');
+  local: number;
+  fps: number;
+}> = ({layer, state, opacity, width, safe, ready, local, fps}) => {
+  const text = counterText(layer, local, fps) || String(layer.text ?? '');
   const stack = FONT_STACKS[String(layer.font || 'kufi')] || FONT_STACKS.kufi;
   const weight = Number(layer.weight) || 900;
   const letter = Number(state.letter ?? layer.letter) || 0;
@@ -514,7 +547,7 @@ const ShapeLayer: React.FC<{
     height: Math.max(1, Number(state.h ?? layer.h) || 1),
     background: fillToCss(layer.fill),
     borderRadius: ellipse ? '50%' : Number(layer.radius) || 0,
-    border: layer.border && Number(layer.border.width) > 0 ? `${Number(layer.border.width)}px solid ${layer.border.color || '#FFFFFF'}` : undefined,
+    border: layer.border && Number(layer.border.width) > 0 ? `${Number(layer.border.width)}px ${layer.border.dash ? 'dashed' : 'solid'} ${layer.border.color || '#FFFFFF'}` : undefined,
     boxShadow: shadowCss(layer.shadow),
     boxSizing: 'border-box',
   };
@@ -539,6 +572,56 @@ const ImageLayer: React.FC<{
   return <Img src={resolved} style={style} />;
 };
 
+/** خط مرسوم بـ SVG: مسار خريطة، دايرة دودل، سهم. pathLength=1 عشان الرسم يتحسب من غير قياس */
+const PathLayer: React.FC<{
+  layer: FreeformLayer;
+  state: AnimState;
+  opacity: number;
+  width: number;
+  height: number;
+  local: number;
+  fps: number;
+}> = ({layer, state, opacity, width, height, local, fps}) => {
+  const d = String(layer.d || '').trim();
+  if (!d) return null;
+  const stroke = layer.stroke || '#FFFFFF';
+  const strokeWidth = Math.max(0.5, Number(layer.strokeWidth) || 3);
+  const draw = layer.draw;
+  const progress = draw
+    ? easeFn(draw.ease || 'out')(clamp01((local - Math.max(0, Number(draw.delay) || 0) * fps) / (Math.max(0.05, Number(draw.dur) || 1.2) * fps)))
+    : 1;
+  const dash = draw ? '1 1' : layer.dash ? '0.012 0.01' : undefined;
+  const glow = layer.glow;
+  const style: React.CSSProperties = {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width,
+    height,
+    opacity,
+    transform: `translate(${state.dx.toFixed(2)}px, ${state.dy.toFixed(2)}px) rotate(${(state.rotate ?? layer.rotate ?? 0).toFixed(2)}deg) scale(${(state.scale ?? layer.scale ?? 1).toFixed(4)})`,
+    transformOrigin: '50% 50%',
+    filter: glow && (Number(glow.blur) || Number(glow.blur) === 0)
+      ? `drop-shadow(0 0 ${Math.max(0, Number(glow.blur) || 12)}px ${glow.color || stroke})`
+      : undefined,
+  };
+  return (
+    <svg style={style} viewBox={`0 0 ${width} ${height}`} width={width} height={height}>
+      <path
+        d={d}
+        fill={layer.fill ? fillToCss(layer.fill) : 'none'}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        strokeDasharray={dash}
+        strokeDashoffset={draw ? 1 - progress : undefined}
+      />
+    </svg>
+  );
+};
+
 const LayerView: React.FC<{
   layer: FreeformLayer;
   local: number;
@@ -555,11 +638,12 @@ const LayerView: React.FC<{
   if (!layer || !layer.type || opacity <= 0.004) return null;
 
   if (layer.type === 'text') {
-    return <TextLayer layer={layer} state={state} opacity={opacity} width={width} safe={safe} ready={ready} />;
+    return <TextLayer layer={layer} state={state} opacity={opacity} width={width} safe={safe} ready={ready} local={local} fps={fps} />;
   }
   if (layer.type === 'rect') return <ShapeLayer layer={layer} state={state} opacity={opacity} />;
   if (layer.type === 'ellipse') return <ShapeLayer layer={layer} state={state} opacity={opacity} ellipse />;
   if (layer.type === 'image') return <ImageLayer layer={layer} state={state} opacity={opacity} />;
+  if (layer.type === 'path') return <PathLayer layer={layer} state={state} opacity={opacity} width={width} height={height} local={local} fps={fps} />;
   if (layer.type === 'group') {
     const children = Array.isArray(layer.layers) ? layer.layers : [];
     const style: React.CSSProperties = {
