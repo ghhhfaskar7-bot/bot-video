@@ -1,0 +1,482 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "look": {
+    "grain": 0.05,
+    "vignette": 0.22
+  },
+  "scenes": [
+    {
+      "duration": 3,
+      "layers": [
+        {
+          "type": "ellipse",
+          "x": 540,
+          "y": 820,
+          "w": 760,
+          "h": 760,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0.9,
+          "blur": 40,
+          "loop": {
+            "type": "breathe",
+            "dur": 3,
+            "amp": 6
+          },
+          "fill": {
+            "type": "radial",
+            "angle": 135,
+            "stops": [
+              [
+                0,
+                "#C8F7C5"
+              ],
+              [
+                1,
+                "#0B1F1A"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 64,
+          "w": 952,
+          "h": 6,
+          "anchor": "left",
+          "anchorY": "top",
+          "in": {
+            "type": "left",
+            "dur": 0.4,
+            "ease": "out"
+          },
+          "fill": "#FFB347"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 760,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "ease": "back"
+          },
+          "text": "الـAI بيحسب",
+          "size": 150,
+          "weight": 800,
+          "color": "#C8F7C5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 920,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.15,
+            "ease": "back"
+          },
+          "text": "الكلمة الجاية",
+          "size": 150,
+          "weight": 800,
+          "color": "#FFB347",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1500,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "opacity": 0.8,
+          "in": {
+            "type": "fade",
+            "dur": 0.5,
+            "delay": 0.5
+          },
+          "text": "قبل ما تتكتب فعلا",
+          "size": 56,
+          "weight": 500,
+          "color": "#C8F7C5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        }
+      ],
+      "background": "#0B1F1A",
+      "narration": "الذكاء الاصطناعي بيحسب الكلمة الجاية قبل ما تتكتب، تعالى أوريك إزاي.",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 3,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 180,
+          "w": 952,
+          "h": 1560,
+          "anchor": "left",
+          "anchorY": "top",
+          "fill": {
+            "type": "linear",
+            "angle": 160,
+            "stops": [
+              [
+                0,
+                "#B2EFB0"
+              ],
+              [
+                1,
+                "#C8F7C5"
+              ]
+            ]
+          },
+          "radius": 48,
+          "border": {
+            "color": "#0B1F1A",
+            "width": 4
+          }
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 620,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "zoom",
+            "dur": 0.4,
+            "ease": "back"
+          },
+          "text": "٩٧٪",
+          "size": 260,
+          "weight": 900,
+          "color": "#0B1F1A",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 1020,
+          "w": 840,
+          "h": 70,
+          "anchor": "left",
+          "anchorY": "top",
+          "opacity": 0.15,
+          "fill": "#0B1F1A",
+          "radius": 35
+        },
+        {
+          "type": "rect",
+          "x": 120,
+          "y": 1020,
+          "w": 816,
+          "h": 70,
+          "anchor": "left",
+          "anchorY": "top",
+          "in": {
+            "type": "left",
+            "dur": 0.6,
+            "ease": "out"
+          },
+          "fill": "#FFB347",
+          "radius": 35
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1200,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "text": "من الجمل متوقعة",
+          "size": 84,
+          "weight": 800,
+          "color": "#0B1F1A",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "ellipse",
+          "x": 900,
+          "y": 1500,
+          "w": 120,
+          "h": 120,
+          "anchor": "center",
+          "anchorY": "middle",
+          "loop": {
+            "type": "pulse",
+            "dur": 1,
+            "amp": 6
+          },
+          "fill": "#FFB347"
+        }
+      ],
+      "background": "#C8F7C5",
+      "narration": "معظم الجمل اللي بتقراها متوقعة من الذكاء الاصطناعي، ودي أرقام حقيقية.",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "ellipse",
+          "x": 540,
+          "y": 760,
+          "w": 640,
+          "h": 640,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "zoom",
+            "dur": 0.5,
+            "ease": "back"
+          },
+          "loop": {
+            "type": "float",
+            "dur": 3,
+            "amp": 8
+          },
+          "fill": "#0B1F1A",
+          "border": {
+            "color": "#FFB347",
+            "width": 8
+          }
+        },
+        {
+          "type": "ellipse",
+          "x": 540,
+          "y": 760,
+          "w": 260,
+          "h": 260,
+          "anchor": "center",
+          "anchorY": "middle",
+          "shadow": {
+            "color": "#C8F7C5",
+            "x": 0,
+            "y": 0,
+            "blur": 60
+          },
+          "in": {
+            "type": "pop",
+            "dur": 0.4,
+            "delay": 0.4,
+            "ease": "back"
+          },
+          "fill": "#C8F7C5"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 760,
+          "w": 400,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "fade",
+            "dur": 0.3,
+            "delay": 0.6
+          },
+          "text": "الأرجح",
+          "size": 70,
+          "weight": 800,
+          "color": "#0B1F1A",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 64,
+          "y": 1180,
+          "w": 952,
+          "h": 10,
+          "anchor": "left",
+          "anchorY": "top",
+          "opacity": 0.6,
+          "fill": "#FFB347"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1380,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.5,
+            "ease": "back"
+          },
+          "text": "بيختار الأرجح",
+          "size": 120,
+          "weight": 800,
+          "color": "#FFB347",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1520,
+          "w": 952,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "delay": 0.8,
+            "ease": "back"
+          },
+          "text": "مش الصح",
+          "size": 90,
+          "weight": 700,
+          "color": "#C8F7C5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        }
+      ],
+      "background": "#0B1F1A",
+      "narration": "هو مش بيدور على الصح، بيختار الأرجح بناء على اللي اتعلمه قبل كده.",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "duration": 3,
+      "layers": [
+        {
+          "type": "rect",
+          "x": 540,
+          "y": 960,
+          "w": 880,
+          "h": 900,
+          "anchor": "center",
+          "anchorY": "middle",
+          "shadow": {
+            "color": "#000000",
+            "x": 0,
+            "y": 20,
+            "blur": 40
+          },
+          "in": {
+            "type": "rise",
+            "dur": 0.4,
+            "ease": "back"
+          },
+          "fill": "#0B1F1A",
+          "radius": 40
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 900,
+          "w": 800,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.2
+          },
+          "text": "اكتب وخليه يكمّل",
+          "size": 104,
+          "weight": 800,
+          "color": "#C8F7C5",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        },
+        {
+          "type": "rect",
+          "x": 790,
+          "y": 900,
+          "w": 14,
+          "h": 110,
+          "anchor": "left",
+          "anchorY": "top",
+          "loop": {
+            "type": "pulse",
+            "dur": 0.8,
+            "amp": 4
+          },
+          "fill": "#FFB347"
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 1080,
+          "w": 800,
+          "anchor": "center",
+          "anchorY": "middle",
+          "in": {
+            "type": "fade",
+            "dur": 0.4,
+            "delay": 0.5
+          },
+          "text": "الذكاء بيكمّل معاك",
+          "size": 60,
+          "weight": 600,
+          "color": "#FFB347",
+          "font": "kufi",
+          "align": "center",
+          "dir": "rtl"
+        }
+      ],
+      "background": {
+        "type": "linear",
+        "angle": 135,
+        "stops": [
+          [
+            0,
+            "#FFB347"
+          ],
+          [
+            1,
+            "#C8F7C5"
+          ]
+        ]
+      },
+      "narration": "ابدأ اكتب دلوقتي، وخليه يكمّل معاك الجملة اللي في دماغك.",
+      "enter": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    }
+  ]
+}
